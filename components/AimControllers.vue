@@ -19,9 +19,12 @@
       </div>
 
       <div class="aim-reveal aim-controllers__foot">
-        <p class="aim-note">{{ t('aim.controllers.note') }}</p>
-        <NuxtLink to="/projects/controller-stack" class="aim-btn aim-btn--outline">
-          {{ t('aim.controllers.cta') }}
+        <p class="aim-note">{{ t("aim.controllers.note") }}</p>
+        <NuxtLink
+          to="/projects/controller-stack"
+          class="aim-btn aim-btn--outline"
+        >
+          {{ t("aim.controllers.cta") }}
           <span aria-hidden="true">→</span>
         </NuxtLink>
       </div>
@@ -30,10 +33,13 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import { AIM_CONTROLLERS, type AimProjectCard } from '~/composables/useAimHomeData'
+import { computed } from "vue";
+import {
+  AIM_CONTROLLERS,
+  type AimProjectCard,
+} from "~/composables/useAimHomeData";
 
-const { t } = useI18n()
+const { t } = useI18n();
 
 // Static i18n data resolved into the shape AimRepoCard renders, so the
 // cluster re-translates with the locale like the rest of the home.
@@ -46,9 +52,9 @@ const cards = computed<AimProjectCard[]>(() =>
     license: card.license,
     owner: card.owner,
     maintainers: [t(card.maintainers)],
-    creditType: 'original',
+    creditType: "original",
   })),
-)
+);
 </script>
 
 <style scoped>

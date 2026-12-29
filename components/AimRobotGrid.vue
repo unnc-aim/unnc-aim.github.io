@@ -17,7 +17,7 @@
               mode="fluid"
               :bordered="false"
             />
-            <figcaption>{{ t('aim.photo.sentry.caption') }}</figcaption>
+            <figcaption>{{ t("aim.photo.sentry.caption") }}</figcaption>
           </figure>
         </template>
       </AimSectionHeader>
@@ -30,14 +30,19 @@
           :style="{ '--i': i % 4 }"
         >
           <div class="aim-tile__icon">
-            <AimTriangleIcon :variant="(i + 1) as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8" :size="88" />
+            <AimTriangleIcon
+              :variant="(i + 1) as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8"
+              :size="88"
+            />
           </div>
           <div class="aim-tile__body">
             <h3 class="aim-h3 aim-tile__name">{{ t(robot.name) }}</h3>
             <p class="aim-mono aim-tile__alt">{{ t(robot.nameAlt) }}</p>
             <p class="aim-tile__desc">{{ t(robot.desc) }}</p>
           </div>
-          <span class="aim-tile__index" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
+          <span class="aim-tile__index" aria-hidden="true">{{
+            String(i + 1).padStart(2, "0")
+          }}</span>
         </article>
       </div>
     </div>
@@ -45,12 +50,12 @@
 </template>
 
 <script setup lang="ts">
-import type { AimRobot } from '~/composables/useAimHomeData'
+import type { AimRobot } from "~/composables/useAimHomeData";
 
-defineProps<{ robots: AimRobot[] }>()
+defineProps<{ robots: AimRobot[] }>();
 
-const { t } = useI18n()
-const { withBase } = useAimBase()
+const { t } = useI18n();
+const { withBase } = useAimBase();
 </script>
 
 <style scoped>

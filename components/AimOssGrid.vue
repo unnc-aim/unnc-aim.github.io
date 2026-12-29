@@ -1,5 +1,8 @@
 <template>
-  <section id="opensource" class="aim-sec aim-sec--stripe aim-reveal aim-reveal--bare">
+  <section
+    id="opensource"
+    class="aim-sec aim-sec--stripe aim-reveal aim-reveal--bare"
+  >
     <div class="container">
       <AimSectionHeader
         :overline="t('aim.oss.overline')"
@@ -19,9 +22,16 @@
       </div>
 
       <div class="aim-reveal aim-cards__foot">
-        <NuxtLink to="/projects" class="aim-btn aim-btn--solid">{{ t('aim.oss.viewAll') }}</NuxtLink>
+        <NuxtLink to="/projects" class="aim-btn aim-btn--solid">{{
+          t("aim.oss.viewAll")
+        }}</NuxtLink>
         <p class="aim-note">
-          <a href="https://github.com/unnc-aim" target="_blank" rel="noopener">{{ t('aim.oss.org') }}</a>
+          <a
+            href="https://github.com/unnc-aim"
+            target="_blank"
+            rel="noopener"
+            >{{ t("aim.oss.org") }}</a
+          >
         </p>
       </div>
     </div>
@@ -29,11 +39,11 @@
 </template>
 
 <script setup lang="ts">
-import type { AimProjectCard } from '~/composables/useAimHomeData'
+import type { AimProjectCard } from "~/composables/useAimHomeData";
 
-defineProps<{ projects: AimProjectCard[] }>()
+defineProps<{ projects: AimProjectCard[] }>();
 
-const { t } = useI18n()
+const { t } = useI18n();
 </script>
 
 <style scoped>

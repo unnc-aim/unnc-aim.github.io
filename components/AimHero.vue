@@ -3,12 +3,16 @@
     <AimTriangleField />
     <div class="aim-hero__scrim" aria-hidden="true" />
     <div class="container aim-hero__inner">
-      <p class="aim-tag aim-hero__tag">{{ t('aim.hero.badge') }}</p>
-      <h1 class="sr-only">{{ t('aim.hero.titleSr') }}</h1>
+      <p class="aim-tag aim-hero__tag">{{ t("aim.hero.badge") }}</p>
+      <h1 class="sr-only">{{ t("aim.hero.titleSr") }}</h1>
 
       <div class="aim-hero__words" aria-hidden="true">
-        <span class="aim-mega aim-mega--outline">{{ t('aim.hero.wordOutline') }}</span>
-        <span class="aim-mega aim-mega--solid">{{ t('aim.hero.wordSolid') }}</span>
+        <span class="aim-mega aim-mega--outline">{{
+          t("aim.hero.wordOutline")
+        }}</span>
+        <span class="aim-mega aim-mega--solid">{{
+          t("aim.hero.wordSolid")
+        }}</span>
       </div>
 
       <div class="aim-hero__bottom">
@@ -24,11 +28,27 @@
         </p>
         <div class="aim-rule aim-hero__rule" aria-hidden="true" />
         <div class="aim-hero__actions">
-          <a href="#teams" class="aim-btn aim-btn--onbrand aim-btn--solid" style="--i: 0">{{ t('aim.hero.ctaTeams') }}</a>
-          <a href="#robots" class="aim-btn aim-btn--onbrand aim-btn--outline" style="--i: 1">{{ t('aim.hero.ctaRobots') }}</a>
-          <a href="https://github.com/unnc-aim" target="_blank" rel="noopener" class="aim-btn aim-btn--onbrand aim-btn--outline" style="--i: 2">
+          <a
+            href="#teams"
+            class="aim-btn aim-btn--onbrand aim-btn--solid"
+            style="--i: 0"
+            >{{ t("aim.hero.ctaTeams") }}</a
+          >
+          <a
+            href="#robots"
+            class="aim-btn aim-btn--onbrand aim-btn--outline"
+            style="--i: 1"
+            >{{ t("aim.hero.ctaRobots") }}</a
+          >
+          <a
+            href="https://github.com/unnc-aim"
+            target="_blank"
+            rel="noopener"
+            class="aim-btn aim-btn--onbrand aim-btn--outline"
+            style="--i: 2"
+          >
             <AimIconGithub :size="16" />
-            {{ t('aim.hero.ctaGithub') }}
+            {{ t("aim.hero.ctaGithub") }}
           </a>
         </div>
       </div>
@@ -39,46 +59,52 @@
       </div>
     </div>
 
-    <a href="#honours" class="aim-hero__scroll">{{ t('aim.hero.scroll') }} <span aria-hidden="true">↓</span></a>
+    <a href="#honours" class="aim-hero__scroll"
+      >{{ t("aim.hero.scroll") }} <span aria-hidden="true">↓</span></a
+    >
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 
-const { t } = useI18n()
-const locale = useActiveLocale()
-const enFirst = computed(() => locale.value !== 'zh-CN')
+const { t } = useI18n();
+const locale = useActiveLocale();
+const enFirst = computed(() => locale.value !== "zh-CN");
 const taglines = computed(() => {
-  const en = { lang: 'en', key: 'aim.hero.taglineEn', primary: enFirst.value }
-  const zh = { lang: 'zh-CN', key: 'aim.hero.taglineZh', primary: !enFirst.value }
-  return enFirst.value ? [en, zh] : [zh, en]
-})
+  const en = { lang: "en", key: "aim.hero.taglineEn", primary: enFirst.value };
+  const zh = {
+    lang: "zh-CN",
+    key: "aim.hero.taglineZh",
+    primary: !enFirst.value,
+  };
+  return enFirst.value ? [en, zh] : [zh, en];
+});
 
-const loaded = ref(false)
-let raf1 = 0
-let raf2 = 0
-let timer = 0
+const loaded = ref(false);
+let raf1 = 0;
+let raf2 = 0;
+let timer = 0;
 
 onMounted(() => {
   // Flip the entrance transitions once the initial (hidden) styles have painted.
   raf1 = requestAnimationFrame(() => {
     raf2 = requestAnimationFrame(() => {
-      loaded.value = true
-    })
-  })
+      loaded.value = true;
+    });
+  });
   // Safety net: rAF never fires in a background tab or a throttled webview, and
   // the content must not stay hidden until the user happens to look at the page.
   timer = window.setTimeout(() => {
-    loaded.value = true
-  }, 400)
-})
+    loaded.value = true;
+  }, 400);
+});
 
 onBeforeUnmount(() => {
-  cancelAnimationFrame(raf1)
-  cancelAnimationFrame(raf2)
-  window.clearTimeout(timer)
-})
+  cancelAnimationFrame(raf1);
+  cancelAnimationFrame(raf2);
+  window.clearTimeout(timer);
+});
 </script>
 
 <style scoped>
@@ -96,9 +122,10 @@ onBeforeUnmount(() => {
 
 /* Blueprint guides — painted after the opaque canvas, so an ::after. */
 .aim-hero::after {
-  content: '';
+  content: "";
   position: absolute;
-  inset: calc(var(--header-height) + var(--spacing-lg)) var(--aim-guide) var(--spacing-lg);
+  inset: calc(var(--header-height) + var(--spacing-lg)) var(--aim-guide)
+    var(--spacing-lg);
   border: 1px dashed color-mix(in srgb, var(--color-on-brand) 30%, transparent);
   pointer-events: none;
 }
@@ -115,7 +142,8 @@ onBeforeUnmount(() => {
   pointer-events: none;
   background:
     radial-gradient(
-      230px 110px at min(calc(100% - 116px), calc(50% + 524px)) calc(100% - 150px),
+      230px 110px at min(calc(100% - 116px), calc(50% + 524px))
+        calc(100% - 150px),
       var(--surface-brand) 55%,
       transparent 100%
     ),
@@ -137,9 +165,9 @@ onBeforeUnmount(() => {
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   grid-template-rows: auto 1fr auto;
   grid-template-areas:
-    'tag .'
-    'words words'
-    'bottom sig';
+    "tag ."
+    "words words"
+    "bottom sig";
   align-items: end;
   row-gap: var(--spacing-xl);
   padding-top: var(--spacing-2xl);
@@ -244,9 +272,9 @@ onBeforeUnmount(() => {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
     grid-template-areas:
-      'tag'
-      'words'
-      'bottom';
+      "tag"
+      "words"
+      "bottom";
     row-gap: var(--spacing-lg);
     padding-top: var(--spacing-lg);
     padding-bottom: var(--spacing-lg);

@@ -17,7 +17,7 @@
               mode="fluid"
               :bordered="false"
             />
-            <figcaption>{{ t('aim.training.photoCaption') }}</figcaption>
+            <figcaption>{{ t("aim.training.photoCaption") }}</figcaption>
           </figure>
         </template>
       </AimSectionHeader>
@@ -25,8 +25,12 @@
       <!-- Dashed spine: five ink squares on a dashed rule that draws in on reveal -->
       <div class="aim-reveal aim-pipe">
         <div class="aim-pipe__tags" aria-hidden="true">
-          <span class="aim-tag aim-pipe__tag">{{ t('aim.training.core') }}</span>
-          <span class="aim-tag aim-pipe__tag aim-pipe__tag--last">{{ t('aim.training.tracks') }}</span>
+          <span class="aim-tag aim-pipe__tag">{{
+            t("aim.training.core")
+          }}</span>
+          <span class="aim-tag aim-pipe__tag aim-pipe__tag--last">{{
+            t("aim.training.tracks")
+          }}</span>
         </div>
         <div class="aim-pipe__track">
           <div class="aim-rule aim-pipe__line" aria-hidden="true" />
@@ -41,22 +45,27 @@
 
       <div class="aim-blocks">
         <div class="aim-block aim-reveal" style="--i: 0">
-          <span class="aim-tag">{{ t('aim.training.courseworks') }}</span>
-          <p>{{ t('aim.training.courseworksText') }}</p>
+          <span class="aim-tag">{{ t("aim.training.courseworks") }}</span>
+          <p>{{ t("aim.training.courseworksText") }}</p>
         </div>
         <div class="aim-block aim-reveal" style="--i: 1">
-          <span class="aim-tag">{{ t('aim.training.finals') }}</span>
-          <p>{{ t('aim.training.finalsText') }}</p>
+          <span class="aim-tag">{{ t("aim.training.finals") }}</span>
+          <p>{{ t("aim.training.finalsText") }}</p>
         </div>
         <div class="aim-block aim-reveal" style="--i: 2">
-          <span class="aim-tag">{{ t('aim.training.env') }}</span>
-          <p>{{ t('aim.training.envText') }}</p>
+          <span class="aim-tag">{{ t("aim.training.env") }}</span>
+          <p>{{ t("aim.training.envText") }}</p>
         </div>
       </div>
 
       <div class="aim-reveal aim-training__foot">
-        <a href="https://github.com/unnc-aim/aim-rookie-courses" target="_blank" rel="noopener" class="aim-btn aim-btn--outline">
-          {{ t('aim.training.cta') }}
+        <a
+          href="https://github.com/unnc-aim/aim-rookie-courses"
+          target="_blank"
+          rel="noopener"
+          class="aim-btn aim-btn--outline"
+        >
+          {{ t("aim.training.cta") }}
           <span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -65,12 +74,12 @@
 </template>
 
 <script setup lang="ts">
-import type { AimTrainNode } from '~/composables/useAimHomeData'
+import type { AimTrainNode } from "~/composables/useAimHomeData";
 
-defineProps<{ nodes: AimTrainNode[] }>()
+defineProps<{ nodes: AimTrainNode[] }>();
 
-const { t } = useI18n()
-const { withBase } = useAimBase()
+const { t } = useI18n();
+const { withBase } = useAimBase();
 </script>
 
 <style scoped>

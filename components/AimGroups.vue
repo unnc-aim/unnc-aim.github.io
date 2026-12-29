@@ -1,5 +1,8 @@
 <template>
-  <section id="teams" class="aim-sec aim-sec--stripe aim-reveal aim-reveal--bare">
+  <section
+    id="teams"
+    class="aim-sec aim-sec--stripe aim-reveal aim-reveal--bare"
+  >
     <div class="container">
       <figure class="aim-photo aim-groups__photo aim-reveal">
         <ProgressiveImage
@@ -8,7 +11,7 @@
           mode="fluid"
           :bordered="false"
         />
-        <figcaption>{{ t('aim.photo.team.caption') }}</figcaption>
+        <figcaption>{{ t("aim.photo.team.caption") }}</figcaption>
       </figure>
 
       <AimSectionHeader
@@ -25,59 +28,80 @@
           class="aim-cell aim-reveal aim-hover"
           :style="{ '--i': i }"
         >
-          <svg class="aim-cell__tri" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-            <polygon points="50,14 86,86 14,86" fill="none" stroke="currentColor" stroke-width="3" />
+          <svg
+            class="aim-cell__tri"
+            viewBox="0 0 100 100"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <polygon
+              points="50,14 86,86 14,86"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+            />
           </svg>
-          <span class="aim-cell__index" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
+          <span class="aim-cell__index" aria-hidden="true">{{
+            String(i + 1).padStart(2, "0")
+          }}</span>
           <NuxtLink :to="`/members/${group.key}`" class="aim-tag aim-cell__tag">
-            {{ t(group.label) }}<span class="aim-cell__alt">{{ t(group.nameAlt) }}</span>
+            {{ t(group.label)
+            }}<span class="aim-cell__alt">{{ t(group.nameAlt) }}</span>
           </NuxtLink>
           <dl class="aim-cell__list">
             <div class="aim-cell__row">
-              <dt>{{ t('aim.groups.duty') }}</dt>
+              <dt>{{ t("aim.groups.duty") }}</dt>
               <dd>{{ t(group.duty) }}</dd>
             </div>
             <div class="aim-cell__row">
-              <dt>{{ t('aim.groups.output') }}</dt>
+              <dt>{{ t("aim.groups.output") }}</dt>
               <dd>{{ t(group.output) }}</dd>
             </div>
             <div class="aim-cell__row">
-              <dt>{{ t('aim.groups.stack') }}</dt>
+              <dt>{{ t("aim.groups.stack") }}</dt>
               <dd>{{ t(group.stack) }}</dd>
             </div>
             <div class="aim-cell__row">
-              <dt>{{ t('aim.groups.topics') }}</dt>
+              <dt>{{ t("aim.groups.topics") }}</dt>
               <dd>
                 <ul class="aim-chips">
-                  <li v-for="topic in topics(group)" :key="topic">{{ topic }}</li>
+                  <li v-for="topic in topics(group)" :key="topic">
+                    {{ topic }}
+                  </li>
                 </ul>
               </dd>
             </div>
           </dl>
           <NuxtLink :to="`/members/${group.key}`" class="aim-cell__cta">
-            {{ t('aim.groups.members') }} <span aria-hidden="true">→</span>
+            {{ t("aim.groups.members") }} <span aria-hidden="true">→</span>
           </NuxtLink>
         </article>
       </div>
 
       <div class="aim-reveal aim-groups__foot">
-        <p class="aim-note">{{ t('aim.groups.note') }}</p>
-        <NuxtLink to="/members" class="aim-btn aim-btn--outline">{{ t('aim.groups.cta') }}</NuxtLink>
+        <p class="aim-note">{{ t("aim.groups.note") }}</p>
+        <NuxtLink to="/members" class="aim-btn aim-btn--outline">{{
+          t("aim.groups.cta")
+        }}</NuxtLink>
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import type { AimGroup } from '~/composables/useAimHomeData'
+import type { AimGroup } from "~/composables/useAimHomeData";
 
-defineProps<{ groups: AimGroup[] }>()
+defineProps<{ groups: AimGroup[] }>();
 
-const { t } = useI18n()
-const { withBase } = useAimBase()
+const { t } = useI18n();
+const { withBase } = useAimBase();
 
 /** "AIMEtherCat, STM32" / "AIMEtherCat、STM32" → chips (either separator). */
-const topics = (group: AimGroup) => t(group.topics).split(/[,，、]/).map((s) => s.trim()).filter(Boolean)
+const topics = (group: AimGroup) =>
+  t(group.topics)
+    .split(/[,，、]/)
+    .map((s) => s.trim())
+    .filter(Boolean);
 </script>
 
 <style scoped>

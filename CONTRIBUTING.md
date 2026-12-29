@@ -101,7 +101,7 @@ The two files are a contract: every key must exist in both, with no empty values
 Localize a Markdown file by adding a locale suffix:
 
 | Filename        | Locale             |
-|-----------------|--------------------|
+| --------------- | ------------------ |
 | `page.md`       | English (default)  |
 | `page.zh-CN.md` | Simplified Chinese |
 

@@ -8,27 +8,29 @@
     <div v-if="align === 'split'" class="aim-sec__aside">
       <slot name="aside" />
     </div>
-    <span v-if="index" class="aim-sec__index" aria-hidden="true">{{ index }}</span>
+    <span v-if="index" class="aim-sec__index" aria-hidden="true">{{
+      index
+    }}</span>
   </header>
 </template>
 
 <script setup lang="ts">
 interface Props {
-  overline?: string
-  title: string
-  intro?: string
+  overline?: string;
+  title: string;
+  intro?: string;
   /** Section index, e.g. "02 / 08" (decorative). */
-  index?: string
+  index?: string;
   /** `split` places the `aside` slot in a second column (desktop). */
-  align?: 'left' | 'split'
+  align?: "left" | "split";
 }
 
 withDefaults(defineProps<Props>(), {
-  overline: '',
-  intro: '',
-  index: '',
-  align: 'left',
-})
+  overline: "",
+  intro: "",
+  index: "",
+  align: "left",
+});
 </script>
 
 <style scoped>

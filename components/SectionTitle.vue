@@ -19,15 +19,15 @@
 
 <script setup lang="ts">
 interface Props {
-  title: string
-  overline?: string
-  description?: string
-  align?: 'left' | 'center'
+  title: string;
+  overline?: string;
+  description?: string;
+  align?: "left" | "center";
 }
 
 withDefaults(defineProps<Props>(), {
-  align: 'left'
-})
+  align: "left",
+});
 </script>
 
 <style scoped>
@@ -76,7 +76,11 @@ withDefaults(defineProps<Props>(), {
 .section-title__line {
   width: 60px;
   height: 4px;
-  background: linear-gradient(90deg, var(--color-accent), var(--color-secondary));
+  background: linear-gradient(
+    90deg,
+    var(--color-accent),
+    var(--color-secondary)
+  );
   border-radius: 2px;
   margin-top: var(--spacing-md);
 }

@@ -36,12 +36,12 @@ The site is built with [Markuxt](https://github.com/markuxt/markuxt): the pages,
 
 Each content folder holds a hidden `readme.md` that documents its frontmatter schema. One Markdown file per item, plus an optional `<name>.zh-CN.md` sibling for the Chinese `title`, `description` (and, for members, `name`, `role`, `interests`) and body; every other field is inherited from the default file.
 
-| Folder           | Route                          | Notes                                                                                                      |
-| ---------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| `src/members/<category>/` | `/members`, `/members/<key>`, `/members/<category>/<handle>` | One folder per category; the folder must equal `category:`, which must match a key in `appConfig.markuxt.members.categories` (`nuxt.config.ts`): `faculty`, `control`, `navigation`, `algorithm`, `mechanic`, `captains`. Public evidence only (see below). No photos, no e-mails. |
-| `src/projects/`  | `/projects`, `/projects/<slug>`| Public repositories only. `license:` only when GitHub's licence API detects one. `owner:` + `maintainers:` feed the home page's ownership tags and "Maintained by" lines; `home: true` + `order:` for the home page's highlights. A page may cover a family of repositories (the controller stack, the Robocon 2026 controllers). |
-| `src/news/`      | `/news`, `/news/<slug>`        | `date:` as a quoted `'YYYY-MM-DD'` string; every post cites its source.                                     |
-| `src/positions/` | `/positions`, `/positions/<slug>` | One entry: the rookie programme. `email:` renders the contact button.                                     |
+| Folder                    | Route                                                        | Notes                                                                                                                                                                                                                                                                                                                             |
+| ------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/members/<category>/` | `/members`, `/members/<key>`, `/members/<category>/<handle>` | One folder per category; the folder must equal `category:`, which must match a key in `appConfig.markuxt.members.categories` (`nuxt.config.ts`): `faculty`, `control`, `navigation`, `algorithm`, `mechanic`, `captains`. Public evidence only (see below). No photos, no e-mails.                                                |
+| `src/projects/`           | `/projects`, `/projects/<slug>`                              | Public repositories only. `license:` only when GitHub's licence API detects one. `owner:` + `maintainers:` feed the home page's ownership tags and "Maintained by" lines; `home: true` + `order:` for the home page's highlights. A page may cover a family of repositories (the controller stack, the Robocon 2026 controllers). |
+| `src/news/`               | `/news`, `/news/<slug>`                                      | `date:` as a quoted `'YYYY-MM-DD'` string; every post cites its source.                                                                                                                                                                                                                                                           |
+| `src/positions/`          | `/positions`, `/positions/<slug>`                            | One entry: the rookie programme. `email:` renders the contact button.                                                                                                                                                                                                                                                             |
 
 Rules this site follows:
 
@@ -66,20 +66,20 @@ UI strings live in `src/i18n/*.json`; navigation, contact details and member cat
 
 A monochrome "Swiss poster" look derived from the team's own Marp theme (`unnc-aim/aim-style-marp-template`): ink `#111111`, paper `#ffffff`, gray `#8c8c8c`, dashed guides and no rounded corners. Dark mode is the negative print of the same poster — black canvas, white ink, white brand surfaces.
 
-**Where things live**
+### Where things live
 
 - `styles/_tokens.css` — non-colour tokens (fonts, spacing, zero radii, hard offset shadows, easing) and the self-hosted display face.
 - `styles/_theme.css` — the light `:root` mapping, the dark mapping under `html[data-color-mode='dark']` (every colour token is redefined there, because the layer's own dark block outranks a plain `:root`), the restyle of the layer's components (header, cards, filters, badges, detail pages) and the shared home-page primitives (`.aim-sec`, `.aim-tag`, `.aim-mega`, `.aim-btn`, `.aim-table`, `.aim-photo`, `.aim-wordmark`, the reveal rules).
 - `pages/index.vue` + `components/Aim*.vue` — the custom home (nine sections: hero, competition record, groups, robot families, controller stack, open source, training, news, join). `AimRepoCard.vue` is the one repository card used by both the open-source strip (`AimOssGrid.vue`) and the controller cluster (`AimControllers.vue`, static data in `composables/useAimHomeData.ts`): it renders the frontmatter `owner:` as an ownership tag and `maintainers:` as a "Maintained by" line. `pages/members/index.vue`, `pages/news/[...slug].vue`, `pages/publications/*.vue`, `components/AppFooter.vue`, `components/LanguageSwitcher.vue`, `components/SectionTitle.vue` (renders the listing pages' title as `<h1>`) and `error.vue` (the 404 page, wrapped in the site layout so it keeps the header and footer) are deliberate overrides of layer files (same file name replaces the layer version everywhere).
 - `plugins/head-cleanup.ts` — removes the layer's render-blocking Google Fonts `<link>` (DM Sans + Fraunces) and its preconnect hints from the resolved head tags. Nothing here uses those families, and a blocking request to `fonts.googleapis.com` stalls first paint on networks where Google is unreachable. Delete the plugin to get the link back.
 
-**Cascade note.** The layer's scoped component CSS loads *after* `styles/`, so a restyle rule that merely ties with a scoped rule loses; the overrides in `_theme.css` are written one specificity step above the scoped rule they replace (e.g. `article.news-card.news-card`).
+**Cascade note.** The layer's scoped component CSS loads _after_ `styles/`, so a restyle rule that merely ties with a scoped rule loses; the overrides in `_theme.css` are written one specificity step above the scoped rule they replace (e.g. `article.news-card.news-card`).
 
 **Header and wordmark.** The header is an ink bar in both modes and always shows the white wordmark. `AimWordmark` renders both wordmark files and lets CSS pick the visible one from `html[data-color-mode]` and the surface it sits on (`brand` surfaces invert in dark mode, `page` surfaces do not) — no JS, correct from the first paint.
 
 **Fonts.** Archivo Black (latin + latin-ext, SIL OFL 1.1, licence beside the files) is self-hosted under `src/public/fonts/` and preloaded; body and mono text use the system stacks, and CJK glyphs fall back to the system Noto Sans SC / PingFang SC / Microsoft YaHei faces. Vite rewrites the `url()` in the CSS relative to the bundle, so it works under any base path.
 
-**Motion**
+### Motion
 
 - The hero's triangle field (`AimTriangleField.vue`) is a plain 2D canvas: client-only logic, DPR capped at 2, paused when the tab is hidden or the hero is off-screen, one static frame under `prefers-reduced-motion`, colours read from the `--aim-canvas-*` tokens and re-read when the colour mode changes. Without JS the canvas stays empty and the brand surface shows.
 - The hero words are drawn white and blended with `difference`, so they invert over any facet in both colour modes; the lead text and buttons sit on a token-coloured scrim.

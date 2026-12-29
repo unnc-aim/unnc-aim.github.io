@@ -3,17 +3,32 @@
     <div class="aim-join__mark" aria-hidden="true" />
     <div class="container aim-join__grid">
       <div class="aim-reveal aim-join__word">
-        <span class="aim-mega aim-mega--sec aim-mega--outline" aria-hidden="true">{{ t('aim.join.word') }}</span>
+        <span
+          class="aim-mega aim-mega--sec aim-mega--outline"
+          aria-hidden="true"
+          >{{ t("aim.join.word") }}</span
+        >
       </div>
       <div class="aim-reveal aim-join__body" style="--i: 1">
-        <h2 class="aim-h2">{{ t('aim.join.title') }}</h2>
-        <p class="aim-lead">{{ t('aim.join.text') }}</p>
+        <h2 class="aim-h2">{{ t("aim.join.title") }}</h2>
+        <p class="aim-lead">{{ t("aim.join.text") }}</p>
         <div class="aim-join__actions">
-          <NuxtLink to="/positions/join-aim-robotics" class="aim-btn aim-btn--solid">{{ t('aim.join.cta') }}</NuxtLink>
-          <a href="mailto:admin@uonaim.tech" class="aim-btn aim-btn--outline">{{ t('aim.join.email') }}</a>
-          <a href="https://github.com/unnc-aim" target="_blank" rel="noopener" class="aim-btn aim-btn--outline">
+          <NuxtLink
+            to="/positions/join-aim-robotics"
+            class="aim-btn aim-btn--solid"
+            >{{ t("aim.join.cta") }}</NuxtLink
+          >
+          <a href="mailto:admin@uonaim.tech" class="aim-btn aim-btn--outline">{{
+            t("aim.join.email")
+          }}</a>
+          <a
+            href="https://github.com/unnc-aim"
+            target="_blank"
+            rel="noopener"
+            class="aim-btn aim-btn--outline"
+          >
             <AimIconGithub :size="16" />
-            {{ t('aim.join.github') }}
+            {{ t("aim.join.github") }}
           </a>
         </div>
       </div>
@@ -22,7 +37,7 @@
 </template>
 
 <script setup lang="ts">
-const { t } = useI18n()
+const { t } = useI18n();
 </script>
 
 <style scoped>

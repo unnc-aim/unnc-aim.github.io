@@ -20,7 +20,14 @@
     <g v-if="variant === 1">
       <polygon class="aim-tri__facet" points="50,22 66,76 34,76" />
       <polygon points="50,14 82,78 18,78" />
-      <line x1="8" y1="90" x2="92" y2="90" stroke-dasharray="6 6" stroke-width="2" />
+      <line
+        x1="8"
+        y1="90"
+        x2="92"
+        y2="90"
+        stroke-dasharray="6 6"
+        stroke-width="2"
+      />
       <circle cx="50" cy="6" r="4" fill="currentColor" stroke="none" />
     </g>
 
@@ -29,14 +36,28 @@
       <polygon class="aim-tri__facet" points="42,34 42,70 20,52" />
       <polygon points="46,30 46,74 14,52" />
       <polygon points="54,30 54,74 86,52" />
-      <line x1="8" y1="88" x2="92" y2="88" stroke-dasharray="6 6" stroke-width="2" />
+      <line
+        x1="8"
+        y1="88"
+        x2="92"
+        y2="88"
+        stroke-dasharray="6 6"
+        stroke-width="2"
+      />
     </g>
 
     <!-- 3 · Hero: one large triangle with a thick base bar -->
     <g v-else-if="variant === 3">
       <polygon class="aim-tri__facet" points="50,30 70,70 30,70" />
       <polygon points="50,10 90,74 10,74" />
-      <rect x="10" y="82" width="80" height="8" fill="currentColor" stroke="none" />
+      <rect
+        x="10"
+        y="82"
+        width="80"
+        height="8"
+        fill="currentColor"
+        stroke="none"
+      />
     </g>
 
     <!-- 4 · Engineer: a triangle with an arm reaching out -->
@@ -50,8 +71,16 @@
     <g v-else-if="variant === 5">
       <polygon class="aim-tri__facet" points="50,34 68,80 32,80" />
       <polygon points="50,14 84,86 16,86" />
-      <path d="M28,36 a30,30 0 0 1 44,0" stroke-dasharray="5 5" stroke-width="2.5" />
-      <path d="M16,24 a46,46 0 0 1 68,0" stroke-dasharray="5 5" stroke-width="2.5" />
+      <path
+        d="M28,36 a30,30 0 0 1 44,0"
+        stroke-dasharray="5 5"
+        stroke-width="2.5"
+      />
+      <path
+        d="M16,24 a46,46 0 0 1 68,0"
+        stroke-dasharray="5 5"
+        stroke-width="2.5"
+      />
     </g>
 
     <!-- 6 · Stewart platform: six small triangles on a hexagonal lattice -->
@@ -74,7 +103,14 @@
 
     <!-- 8 · Mastiff: a bar on four small leg triangles -->
     <g v-else>
-      <rect x="12" y="38" width="76" height="10" fill="currentColor" stroke="none" />
+      <rect
+        x="12"
+        y="38"
+        width="76"
+        height="10"
+        fill="currentColor"
+        stroke="none"
+      />
       <polygon class="aim-tri__facet" points="20,52 32,52 26,70" />
       <polygon points="20,52 32,52 26,70" />
       <polygon points="36,52 48,52 42,78" />
@@ -86,11 +122,11 @@
 
 <script setup lang="ts">
 interface Props {
-  variant: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
-  size?: number
+  variant: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+  size?: number;
 }
 
-withDefaults(defineProps<Props>(), { size: 96 })
+withDefaults(defineProps<Props>(), { size: 96 });
 </script>
 
 <style scoped>

@@ -26,16 +26,16 @@
 // back to) has switched. `nuxtApp.$i18n` is the global instance, so the
 // switcher's active state matches the locale actually being rendered.
 
-const SHORT: Record<string, string> = { en: 'EN', 'zh-CN': '中文' }
+const SHORT: Record<string, string> = { en: "EN", "zh-CN": "中文" };
 
 const i18n = useNuxtApp().$i18n as {
-  locale: { value: string }
-  locales: { value: Array<{ code: string; name: string }> }
-  setLocale: (code: string) => void
-}
+  locale: { value: string };
+  locales: { value: Array<{ code: string; name: string }> };
+  setLocale: (code: string) => void;
+};
 
-const availableLocales = computed(() => i18n?.locales?.value ?? [])
-const currentLocale = computed(() => i18n?.locale?.value ?? '')
+const availableLocales = computed(() => i18n?.locales?.value ?? []);
+const currentLocale = computed(() => i18n?.locale?.value ?? "");
 
 // Static HTML is prerendered in the default locale, but the visitor's saved
 // locale (i18n_locale cookie / ?lang=) isn't known until the client runs.
@@ -44,14 +44,14 @@ const currentLocale = computed(() => i18n?.locale?.value ?? '')
 // component mounts on the client; by then the i18n-fouc plugin has applied
 // the saved locale and this computed reactivity lights up the right button.
 // SSR and the first client render both yield '' → no hydration mismatch.
-const mounted = ref(false)
+const mounted = ref(false);
 onMounted(() => {
-  mounted.value = true
-})
-const activeLocale = computed(() => (mounted.value ? currentLocale.value : ''))
+  mounted.value = true;
+});
+const activeLocale = computed(() => (mounted.value ? currentLocale.value : ""));
 
 function switchLocale(code: string) {
-  i18n?.setLocale?.(code)
+  i18n?.setLocale?.(code);
 }
 </script>
 

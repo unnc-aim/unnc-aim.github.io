@@ -116,7 +116,7 @@
 /* --------------------------------------------
    2. DARK mapping — the negative print
    -------------------------------------------- */
-html[data-color-mode='dark'] {
+html[data-color-mode="dark"] {
   --aim-ink: #ffffff;
   --aim-ink-soft: #c4c4c4;
   --aim-gray: #8c8c8c;
@@ -223,7 +223,7 @@ h4 {
 /* Marp ink-square list markers (the layer's rules carry !important too;
    equal specificity, later source order → ours win). */
 ul > li::before {
-  content: '' !important;
+  content: "" !important;
   width: 10px;
   height: 10px;
   top: 0.55em;
@@ -410,7 +410,7 @@ div.profile-header__image-inner.profile-header__image-inner {
 article.member-card .member-card__image-wrapper:not(:has(.prog-img))::before,
 div.profile-header__image-inner:not(:has(.prog-img))::before {
   /* CSS-drawn triangle avatar for members without a photo — mode-aware, no asset */
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   margin: auto;
@@ -423,7 +423,7 @@ div.profile-header__image-inner:not(:has(.prog-img))::before {
 article.member-card .member-card__image-wrapper:not(:has(.prog-img))::after,
 div.profile-header__image-inner:not(:has(.prog-img))::after {
   /* a second, outlined facet — the wordmark's cut A */
-  content: '';
+  content: "";
   position: absolute;
   left: 12%;
   bottom: 18%;
@@ -435,7 +435,11 @@ div.profile-header__image-inner:not(:has(.prog-img))::after {
 
 div.profile-header__image-inner:not(:has(.prog-img)) {
   aspect-ratio: 3 / 4;
-  background: linear-gradient(135deg, var(--surface-brand) 0%, var(--surface-brand-strong) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--surface-brand) 0%,
+    var(--surface-brand-strong) 100%
+  );
 }
 
 a.member-card__action.member-card__action,
@@ -494,7 +498,11 @@ article.news-card .news-card__tag {
 .section-title.section-title div.section-title__line {
   height: 2px;
   border-radius: 0;
-  background: repeating-linear-gradient(90deg, var(--color-primary) 0 6px, transparent 6px 10px);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-primary) 0 6px,
+    transparent 6px 10px
+  );
 }
 
 /* ---- members listing ---- */
@@ -533,29 +541,46 @@ a.filter-btn.filter-btn--active:hover {
 /* ---- role sections that hold a single member (groupByRole): a compact
    horizontal card, so a group whose members each carry their own dated role
    reads as a ledger instead of a column of tall portrait cards ---- */
-.members-listing .members-role .members-grid:has(> article.member-card.member-card:only-child) {
+.members-listing
+  .members-role
+  .members-grid:has(> article.member-card.member-card:only-child) {
   grid-template-columns: minmax(0, 640px);
 }
 
-.members-listing .members-role .members-grid > article.member-card.member-card:only-child {
+.members-listing
+  .members-role
+  .members-grid
+  > article.member-card.member-card:only-child {
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);
 }
 
-.members-listing .members-role .members-grid > article.member-card.member-card:only-child .member-card__image-wrapper {
+.members-listing
+  .members-role
+  .members-grid
+  > article.member-card.member-card:only-child
+  .member-card__image-wrapper {
   aspect-ratio: auto;
   height: 100%;
   min-height: 168px;
 }
 
-.members-listing .members-role .members-grid > article.member-card.member-card:only-child .member-card__content {
+.members-listing
+  .members-role
+  .members-grid
+  > article.member-card.member-card:only-child
+  .member-card__content {
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
 /* the section heading already states the role */
-.members-listing .members-role .members-grid > article.member-card.member-card:only-child .member-card__role {
+.members-listing
+  .members-role
+  .members-grid
+  > article.member-card.member-card:only-child
+  .member-card__role {
   display: none;
 }
 
@@ -578,27 +603,42 @@ a.filter-btn.filter-btn--active:hover {
     margin-bottom: 0;
   }
 
-  .members-listing .members-role .members-grid:has(> article.member-card.member-card:only-child) {
+  .members-listing
+    .members-role
+    .members-grid:has(> article.member-card.member-card:only-child) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 640px) {
-  .members-listing .members-role .members-grid:has(> article.member-card.member-card:only-child) {
+  .members-listing
+    .members-role
+    .members-grid:has(> article.member-card.member-card:only-child) {
     grid-template-columns: minmax(0, 420px);
   }
 
-  .members-listing .members-role .members-grid > article.member-card.member-card:only-child {
+  .members-listing
+    .members-role
+    .members-grid
+    > article.member-card.member-card:only-child {
     display: block;
   }
 
-  .members-listing .members-role .members-grid > article.member-card.member-card:only-child .member-card__image-wrapper {
+  .members-listing
+    .members-role
+    .members-grid
+    > article.member-card.member-card:only-child
+    .member-card__image-wrapper {
     aspect-ratio: 3 / 4;
     height: auto;
     min-height: 0;
   }
 
-  .members-listing .members-role .members-grid > article.member-card.member-card:only-child .member-card__role {
+  .members-listing
+    .members-role
+    .members-grid
+    > article.member-card.member-card:only-child
+    .member-card__role {
     display: block;
   }
 }
@@ -624,7 +664,7 @@ div.project-card__image-placeholder.project-card__image-placeholder {
 }
 
 div.project-card__image-placeholder.project-card__image-placeholder::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   margin: auto;
@@ -776,7 +816,7 @@ div.publications-page.publications-page {
 }
 
 .aim-sec::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: var(--spacing-lg) var(--aim-guide);
   border-left: 2px dashed var(--aim-grid);
@@ -1166,40 +1206,52 @@ html:lang(zh-CN) .aim-mono {
 }
 
 /* page surface (paper): black wordmark on white paper in light, white wordmark on black canvas in dark */
-.aim-wordmark[data-surface='page'] .aim-wordmark__img--light,
+.aim-wordmark[data-surface="page"] .aim-wordmark__img--light,
 .aim-wordmark:not([data-surface]) .aim-wordmark__img--light {
   display: none;
 }
 
-.aim-wordmark[data-surface='page'] .aim-wordmark__img--dark,
+.aim-wordmark[data-surface="page"] .aim-wordmark__img--dark,
 .aim-wordmark:not([data-surface]) .aim-wordmark__img--dark {
   display: block;
 }
 
-html[data-color-mode='dark'] .aim-wordmark[data-surface='page'] .aim-wordmark__img--light,
-html[data-color-mode='dark'] .aim-wordmark:not([data-surface]) .aim-wordmark__img--light {
+html[data-color-mode="dark"]
+  .aim-wordmark[data-surface="page"]
+  .aim-wordmark__img--light,
+html[data-color-mode="dark"]
+  .aim-wordmark:not([data-surface])
+  .aim-wordmark__img--light {
   display: block;
 }
 
-html[data-color-mode='dark'] .aim-wordmark[data-surface='page'] .aim-wordmark__img--dark,
-html[data-color-mode='dark'] .aim-wordmark:not([data-surface]) .aim-wordmark__img--dark {
+html[data-color-mode="dark"]
+  .aim-wordmark[data-surface="page"]
+  .aim-wordmark__img--dark,
+html[data-color-mode="dark"]
+  .aim-wordmark:not([data-surface])
+  .aim-wordmark__img--dark {
   display: none;
 }
 
 /* brand surface (hero, footer — ink in light, white in dark): the reverse */
-.aim-wordmark[data-surface='brand'] .aim-wordmark__img--light {
+.aim-wordmark[data-surface="brand"] .aim-wordmark__img--light {
   display: block;
 }
 
-.aim-wordmark[data-surface='brand'] .aim-wordmark__img--dark {
+.aim-wordmark[data-surface="brand"] .aim-wordmark__img--dark {
   display: none;
 }
 
-html[data-color-mode='dark'] .aim-wordmark[data-surface='brand'] .aim-wordmark__img--light {
+html[data-color-mode="dark"]
+  .aim-wordmark[data-surface="brand"]
+  .aim-wordmark__img--light {
   display: none;
 }
 
-html[data-color-mode='dark'] .aim-wordmark[data-surface='brand'] .aim-wordmark__img--dark {
+html[data-color-mode="dark"]
+  .aim-wordmark[data-surface="brand"]
+  .aim-wordmark__img--dark {
   display: block;
 }
 
@@ -1240,12 +1292,7 @@ html[data-color-mode='dark'] .aim-wordmark[data-surface='brand'] .aim-wordmark__
     border-color var(--transition-fast),
     box-shadow var(--transition-fast);
   transition-delay:
-    calc(var(--i, 0) * 80ms),
-    calc(var(--i, 0) * 80ms),
-    0s,
-    0s,
-    0s,
-    0s;
+    calc(var(--i, 0) * 80ms), calc(var(--i, 0) * 80ms), 0s, 0s, 0s, 0s;
 }
 
 .js .aim-reveal .aim-rule {
@@ -1326,7 +1373,15 @@ html[data-color-mode='dark'] .aim-wordmark[data-surface='brand'] .aim-wordmark__
   transition: opacity 0.6s ease-out 2s;
 }
 
-.js .aim-hero.is-loaded :is(.aim-field, .aim-lead, .aim-hero__actions > *, .aim-mega--solid, .aim-hero__scroll) {
+.js
+  .aim-hero.is-loaded
+  :is(
+    .aim-field,
+    .aim-lead,
+    .aim-hero__actions > *,
+    .aim-mega--solid,
+    .aim-hero__scroll
+  ) {
   opacity: 1;
   transform: none;
 }
@@ -1395,7 +1450,17 @@ html[data-color-mode='dark'] .aim-wordmark[data-surface='brand'] .aim-wordmark__
     color: var(--color-primary) !important;
   }
 
-  .js .aim-hero :is(.aim-field, .aim-lead, .aim-hero__actions > *, .aim-mega--solid, .aim-tag, .aim-rule, .aim-hero__scroll) {
+  .js
+    .aim-hero
+    :is(
+      .aim-field,
+      .aim-lead,
+      .aim-hero__actions > *,
+      .aim-mega--solid,
+      .aim-tag,
+      .aim-rule,
+      .aim-hero__scroll
+    ) {
     opacity: 1;
     transform: none;
     clip-path: none;

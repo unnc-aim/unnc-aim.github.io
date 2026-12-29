@@ -7,26 +7,47 @@
   <article class="aim-card">
     <!-- Stretched link: the whole card opens the project page; the
          GitHub / upstream links below are siblings (never nested <a>). -->
-    <NuxtLink :to="project._path || '/projects'" class="aim-card__link" :aria-label="project.title" />
+    <NuxtLink
+      :to="project._path || '/projects'"
+      class="aim-card__link"
+      :aria-label="project.title"
+    />
 
     <p class="aim-card__meta">
       <span>{{ repoName(project.repo) }}</span>
       <span v-if="project.license"> · {{ project.license }}</span>
     </p>
     <h3 class="aim-h3 aim-card__title">{{ project.title }}</h3>
-    <p v-if="project.description" class="aim-card__desc">{{ project.description }}</p>
+    <p v-if="project.description" class="aim-card__desc">
+      {{ project.description }}
+    </p>
 
-    <p v-if="project.creditType || project.owner" class="aim-card__credit" :class="creditClass">
-      <span v-if="project.creditType">{{ creditLabel(project.creditType) }}</span>
-      <a v-if="project.creditUrl" :href="project.creditUrl" target="_blank" rel="noopener">
-        <span aria-hidden="true">↑</span> {{ t('aim.oss.creditUpstream') }}
+    <p
+      v-if="project.creditType || project.owner"
+      class="aim-card__credit"
+      :class="creditClass"
+    >
+      <span v-if="project.creditType">{{
+        creditLabel(project.creditType)
+      }}</span>
+      <a
+        v-if="project.creditUrl"
+        :href="project.creditUrl"
+        target="_blank"
+        rel="noopener"
+      >
+        <span aria-hidden="true">↑</span> {{ t("aim.oss.creditUpstream") }}
       </a>
-      <span v-if="project.owner" class="aim-card__owner">{{ ownerLabel(project.owner) }}</span>
+      <span v-if="project.owner" class="aim-card__owner">{{
+        ownerLabel(project.owner)
+      }}</span>
     </p>
 
     <p v-if="maintainers.length" class="aim-card__maintainers">
-      <span class="aim-card__maintainers-label">{{ t('aim.oss.maintainedBy') }}</span>
-      <span>{{ maintainers.join(' · ') }}</span>
+      <span class="aim-card__maintainers-label">{{
+        t("aim.oss.maintainedBy")
+      }}</span>
+      <span>{{ maintainers.join(" · ") }}</span>
     </p>
 
     <ul v-if="project.tags?.length" class="aim-card__tags">
@@ -34,41 +55,58 @@
     </ul>
 
     <div class="aim-card__foot">
-      <NuxtLink :to="project._path || '/projects'">{{ t('aim.oss.details') }} <span aria-hidden="true">→</span></NuxtLink>
-      <a v-if="project.repo" :href="project.repo" target="_blank" rel="noopener">
+      <NuxtLink :to="project._path || '/projects'"
+        >{{ t("aim.oss.details") }} <span aria-hidden="true">→</span></NuxtLink
+      >
+      <a
+        v-if="project.repo"
+        :href="project.repo"
+        target="_blank"
+        rel="noopener"
+      >
         <AimIconGithub :size="14" />
-        {{ t('aim.oss.github') }}
+        {{ t("aim.oss.github") }}
       </a>
     </div>
   </article>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import type { AimProjectCard } from '~/composables/useAimHomeData'
+import { computed } from "vue";
+import type { AimProjectCard } from "~/composables/useAimHomeData";
 
-const props = defineProps<{ project: AimProjectCard }>()
+const props = defineProps<{ project: AimProjectCard }>();
 
-const { t } = useI18n()
+const { t } = useI18n();
 
-const repoName = (repo?: string) => (repo ? repo.replace(/\/+$/, '').split('/').pop() || repo : '')
+const repoName = (repo?: string) =>
+  repo ? repo.replace(/\/+$/, "").split("/").pop() || repo : "";
 
-const creditLabel = (type?: AimProjectCard['creditType']) => {
-  if (type === 'fork') return t('aim.oss.creditFork')
-  if (type === 'vendored') return t('aim.oss.creditVendored')
-  return t('aim.oss.creditOriginal')
-}
+const creditLabel = (type?: AimProjectCard["creditType"]) => {
+  if (type === "fork") return t("aim.oss.creditFork");
+  if (type === "vendored") return t("aim.oss.creditVendored");
+  return t("aim.oss.creditOriginal");
+};
 
-const creditClass = computed(() => (props.project.creditType ? `aim-card__credit--${props.project.creditType}` : ''))
+const creditClass = computed(() =>
+  props.project.creditType
+    ? `aim-card__credit--${props.project.creditType}`
+    : "",
+);
 
-const ownerLabel = (owner: string) => t(`aim.oss.owner.${owner}`)
+const ownerLabel = (owner: string) => t(`aim.oss.owner.${owner}`);
 
 /** First three names, then "+n" — the full list is on the project page. */
 const maintainers = computed<string[]>(() => {
-  const names = (props.project.maintainers || []).filter((n): n is string => typeof n === 'string' && n.trim() !== '')
-  if (names.length <= 3) return names
-  return [...names.slice(0, 3), t('aim.oss.moreMaintainers', { n: names.length - 3 })]
-})
+  const names = (props.project.maintainers || []).filter(
+    (n): n is string => typeof n === "string" && n.trim() !== "",
+  );
+  if (names.length <= 3) return names;
+  return [
+    ...names.slice(0, 3),
+    t("aim.oss.moreMaintainers", { n: names.length - 3 }),
+  ];
+});
 </script>
 
 <style scoped>

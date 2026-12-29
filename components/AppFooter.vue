@@ -10,16 +10,21 @@
       <!-- Brand -->
       <div class="footer__brand">
         <AimWordmark :width="160" surface="brand" decorative />
-        <span class="footer__logo-text">{{ t('footer.brand') }}</span>
-        <span class="footer__logo-sub">{{ t('footer.university') }}</span>
-        <p class="footer__tagline">{{ t('footer.tagline') }}</p>
+        <span class="footer__logo-text">{{ t("footer.brand") }}</span>
+        <span class="footer__logo-sub">{{ t("footer.university") }}</span>
+        <p class="footer__tagline">{{ t("footer.tagline") }}</p>
       </div>
 
       <!-- Quick links (navigation minus home) -->
       <div class="footer__links">
-        <h2 class="footer__heading">{{ t('footer.quickLinks') }}</h2>
+        <h2 class="footer__heading">{{ t("footer.quickLinks") }}</h2>
         <nav class="footer__nav">
-          <NuxtLink v-for="item in quickLinks" :key="item.to" :to="item.to" class="footer__link">
+          <NuxtLink
+            v-for="item in quickLinks"
+            :key="item.to"
+            :to="item.to"
+            class="footer__link"
+          >
             {{ t(item.labelKey) }}
           </NuxtLink>
         </nav>
@@ -27,15 +32,22 @@
 
       <!-- Contact -->
       <div class="footer__contact">
-        <h2 class="footer__heading">{{ t('footer.contact') }}</h2>
+        <h2 class="footer__heading">{{ t("footer.contact") }}</h2>
         <address class="footer__address">
-          <p>{{ t('footer.affiliation') }}</p>
+          <p>{{ t("footer.affiliation") }}</p>
           <p v-if="contactEmail">
-            <a :href="`mailto:${contactEmail}`" class="footer__email">{{ contactEmail }}</a>
+            <a :href="`mailto:${contactEmail}`" class="footer__email">{{
+              contactEmail
+            }}</a>
           </p>
           <p v-if="externalUrl">
-            <a :href="externalUrl" target="_blank" rel="noopener" class="footer__link">
-              {{ t('footer.githubLink') }}<span aria-hidden="true"> ↗</span>
+            <a
+              :href="externalUrl"
+              target="_blank"
+              rel="noopener"
+              class="footer__link"
+            >
+              {{ t("footer.githubLink") }}<span aria-hidden="true"> ↗</span>
             </a>
           </p>
         </address>
@@ -44,11 +56,13 @@
 
     <!-- Sources & credits: plain-text summary + hard-coded link list (never HTML in i18n) -->
     <div class="container footer__sources">
-      <h2 class="footer__heading">{{ t('footer.sources') }}</h2>
-      <p class="footer__small">{{ t('footer.sourcesText') }}</p>
+      <h2 class="footer__heading">{{ t("footer.sources") }}</h2>
+      <p class="footer__small">{{ t("footer.sourcesText") }}</p>
       <ul class="footer__credits">
         <li v-for="link in creditLinks" :key="link.href">
-          <a :href="link.href" target="_blank" rel="noopener">{{ link.label }}</a>
+          <a :href="link.href" target="_blank" rel="noopener">{{
+            link.label
+          }}</a>
         </li>
       </ul>
     </div>
@@ -57,12 +71,26 @@
     <div class="footer__bottom">
       <div class="container footer__bottom-inner">
         <div class="footer__legal">
-          <p class="footer__copyright">&copy; {{ currentYear }} {{ t('footer.copyright') }}</p>
-          <p class="footer__disclaimer">{{ t('footer.disclaimer') }}</p>
+          <p class="footer__copyright">
+            &copy; {{ currentYear }} {{ t("footer.copyright") }}
+          </p>
+          <p class="footer__disclaimer">{{ t("footer.disclaimer") }}</p>
         </div>
-        <a v-if="externalUrl" :href="externalUrl" target="_blank" rel="noopener" class="footer__external-link">
-          {{ t('footer.githubLink') }}
-          <LinkOut class="icon-inline" theme="outline" :size="12" fill="currentColor" :stroke-width="2" />
+        <a
+          v-if="externalUrl"
+          :href="externalUrl"
+          target="_blank"
+          rel="noopener"
+          class="footer__external-link"
+        >
+          {{ t("footer.githubLink") }}
+          <LinkOut
+            class="icon-inline"
+            theme="outline"
+            :size="12"
+            fill="currentColor"
+            :stroke-width="2"
+          />
         </a>
       </div>
     </div>
@@ -70,34 +98,55 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import LinkOut from '@icon-park/vue-next/es/icons/LinkOut'
+import { computed } from "vue";
+import LinkOut from "@icon-park/vue-next/es/icons/LinkOut";
 
-const { t } = useI18n()
-const appConfig = useAppConfig()
-const currentYear = new Date().getFullYear()
+const { t } = useI18n();
+const appConfig = useAppConfig();
+const currentYear = new Date().getFullYear();
 
-const contactEmail = computed(() => appConfig.markuxt?.contact?.email || '')
-const externalUrl = computed(() => appConfig.markuxt?.contact?.externalUrl || '')
+const contactEmail = computed(() => appConfig.markuxt?.contact?.email || "");
+const externalUrl = computed(
+  () => appConfig.markuxt?.contact?.externalUrl || "",
+);
 
 // Quick links from navigation config (exclude home)
 const quickLinks = computed(() =>
-  (appConfig.markuxt?.navigation || []).filter((item) => item.to !== '/'),
-)
+  (appConfig.markuxt?.navigation || []).filter((item) => item.to !== "/"),
+);
 
-const ROBOMASTER = 'https://www.robomaster.com/zh-CN/resource/pages/announcement'
+const ROBOMASTER =
+  "https://www.robomaster.com/zh-CN/resource/pages/announcement";
 const creditLinks = computed(() => [
-  ...['1830', '1842', '1913', '1961'].map((n) => ({ href: `${ROBOMASTER}/${n}`, label: t('footer.srcRobomaster', { n }) })),
-  { href: t('aim.honours.r1.url'), label: t('aim.honours.r1.source') },
-  { href: 'https://github.com/BehaviorTree/BehaviorTree.CPP', label: 'BehaviorTree.CPP' },
-  { href: 'https://github.com/TongjiSuperPower/sp_vision_25', label: 'sp_vision_25' },
-  { href: 'https://github.com/SMBU-PolarBear-Robotics-Team/pb_nav2_plugins', label: 'pb_nav2_plugins' },
-  { href: 'https://github.com/SMBU-PolarBear-Robotics-Team/pb2025_sentry_nav', label: 'pb2025_sentry_nav' },
-  { href: 'https://github.com/scutrobotlab/rm-search', label: 'rm-search' },
-  { href: 'https://github.com/CompPsyUnion/cpu-style-marp-template', label: 'cpu-style-marp-template' },
-  { href: 'https://github.com/hku-mars/Point-LIO', label: 'Point-LIO' },
-  { href: 'https://github.com/markuxt/markuxt', label: t('footer.builtWith') },
-])
+  ...["1830", "1842", "1913", "1961"].map((n) => ({
+    href: `${ROBOMASTER}/${n}`,
+    label: t("footer.srcRobomaster", { n }),
+  })),
+  { href: t("aim.honours.r1.url"), label: t("aim.honours.r1.source") },
+  {
+    href: "https://github.com/BehaviorTree/BehaviorTree.CPP",
+    label: "BehaviorTree.CPP",
+  },
+  {
+    href: "https://github.com/TongjiSuperPower/sp_vision_25",
+    label: "sp_vision_25",
+  },
+  {
+    href: "https://github.com/SMBU-PolarBear-Robotics-Team/pb_nav2_plugins",
+    label: "pb_nav2_plugins",
+  },
+  {
+    href: "https://github.com/SMBU-PolarBear-Robotics-Team/pb2025_sentry_nav",
+    label: "pb2025_sentry_nav",
+  },
+  { href: "https://github.com/scutrobotlab/rm-search", label: "rm-search" },
+  {
+    href: "https://github.com/CompPsyUnion/cpu-style-marp-template",
+    label: "cpu-style-marp-template",
+  },
+  { href: "https://github.com/hku-mars/Point-LIO", label: "Point-LIO" },
+  { href: "https://github.com/markuxt/markuxt", label: t("footer.builtWith") },
+]);
 </script>
 
 <style scoped>

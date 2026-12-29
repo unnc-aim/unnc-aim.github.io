@@ -16,7 +16,7 @@
 </template>
 
 <script setup lang="ts">
-withDefaults(defineProps<{ size?: number }>(), { size: 16 })
+withDefaults(defineProps<{ size?: number }>(), { size: 16 });
 </script>
 
 <style scoped>

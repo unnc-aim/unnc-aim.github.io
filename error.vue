@@ -9,49 +9,51 @@
     <div class="error-page">
       <div class="error-page__content">
         <h1 class="error-page__code">{{ statusCode }}</h1>
-        <h2 class="error-page__title">{{ t('error.notFound') }}</h2>
-        <p class="error-page__description">{{ t('error.notFoundDesc') }}</p>
-        <NuxtLink to="/" class="btn btn-primary">{{ t('error.backHome') }}</NuxtLink>
+        <h2 class="error-page__title">{{ t("error.notFound") }}</h2>
+        <p class="error-page__description">{{ t("error.notFoundDesc") }}</p>
+        <NuxtLink to="/" class="btn btn-primary">{{
+          t("error.backHome")
+        }}</NuxtLink>
       </div>
     </div>
   </NuxtLayout>
 </template>
 
 <script setup lang="ts">
-import type { NuxtError } from '#app'
+import type { NuxtError } from "#app";
 
 const props = defineProps<{
-  error: NuxtError
-}>()
+  error: NuxtError;
+}>();
 
-const statusCode = computed(() => props.error?.statusCode || 404)
+const statusCode = computed(() => props.error?.statusCode || 404);
 
 // The error page can render before vue-i18n is installed — e.g. an error during
 // app initialization, when Nuxt recovers into the error boundary. `useI18n()`
 // throws NOT_INSTALLED in that case and would blank the entire site, so access
 // the instance defensively via the Nuxt app and fall back to plain English.
-const nuxtApp = useNuxtApp()
+const nuxtApp = useNuxtApp();
 const FALLBACK: Record<string, string> = {
-  'error.notFound': 'Page Not Found',
-  'error.notFoundDesc': 'The page you are looking for could not be found.',
-  'error.backHome': 'Back to Home',
-}
+  "error.notFound": "Page Not Found",
+  "error.notFoundDesc": "The page you are looking for could not be found.",
+  "error.backHome": "Back to Home",
+};
 const t = (key: string): string => {
   try {
-    const i18n = nuxtApp.$i18n as { t?: (key: string) => string } | undefined
-    if (i18n && typeof i18n.t === 'function') return i18n.t(key)
+    const i18n = nuxtApp.$i18n as { t?: (key: string) => string } | undefined;
+    if (i18n && typeof i18n.t === "function") return i18n.t(key);
   } catch {
     // ignore — fall through to English fallback
   }
-  return FALLBACK[key] ?? key
-}
+  return FALLBACK[key] ?? key;
+};
 
 // The layout (rendered by <NuxtLayout> below) registers its own site title
 // after this component, so a plain `title` would lose; a titleTemplate is
 // applied to whatever title resolves and keeps the status code in the tab.
 useHead({
   titleTemplate: () => `${statusCode.value} - Page Not Found`,
-})
+});
 </script>
 
 <style scoped>
@@ -61,7 +63,8 @@ useHead({
   justify-content: center;
   /* Below the fixed header; with the footer below, 70 vh keeps the content
      centred in the first screen without forcing a scroll. */
-  padding: calc(var(--header-height, 80px) + var(--spacing-4xl, 6rem)) var(--spacing-lg, 1.5rem) var(--spacing-4xl, 6rem);
+  padding: calc(var(--header-height, 80px) + var(--spacing-4xl, 6rem))
+    var(--spacing-lg, 1.5rem) var(--spacing-4xl, 6rem);
   text-align: center;
   min-height: 70vh;
   width: 100%;
