@@ -307,5 +307,10 @@
   "aim.join.text": "New members join through the rookie programme: a shared core in the autumn semester, graded courseworks, then a final assessment set by each group over the winter break. The programme starts from Python.",
   "aim.join.cta": "How to join",
   "aim.join.email": "Email the team",
-  "aim.join.github": "GitHub"
+  "aim.join.github": "GitHub",
+  "pagination.ariaLabel": "Pagination",
+  "pagination.previous": "Previous",
+  "pagination.next": "Next",
+  "pagination.pageLabel": "Page {page} of {total}",
+  "pagination.gotoPage": "Go to page {page}"
 }

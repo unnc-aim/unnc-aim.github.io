@@ -135,6 +135,13 @@ export default defineNuxtConfig({
           { key: "captains", labelKey: "members.captains", groupByRole: true },
         ],
       },
+      // Page sizes of the section listings; a section not listed here
+      // shows everything on one page. Needs markuxt ≥ 0.1.43.
+      pagination: {
+        members: 24,
+        projects: 12,
+        news: 10,
+      },
     },
   },
 });
