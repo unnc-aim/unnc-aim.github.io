@@ -1,53 +1,40 @@
 ---
 # ============================================================
-# News Frontmatter Configuration Guide
+# News Frontmatter Guide (AIM Robotics)
 # ============================================================
+# This file is hidden from every listing (`_hidden: true`). One file per
+# dated, sourced update under src/news/YYYY-MM-DD-<slug>.md, plus a
+# <slug>.zh-CN.md sibling carrying the Chinese `title`, `description` and
+# body (other fields are inherited from the default file).
+#
+# Every post cites its source page(s) and quotes the result line where there
+# is one. Only publish facts verified from an official announcement, a UNNC
+# News article or the team's public repositories.
 
-# _hidden [Internal]: Hide this file from the news list
 _hidden: true
 
-# title [Required]: News title
-title: News Template
+# title [Required]: Headline
+title: "Example: a dated, sourced update"
 
-# date [Required]: Publication date (YYYY-MM-DD format)
-date: 2024-01-01
+# date [Required]: Publication date, QUOTED so YAML keeps it a string
+# ('YYYY-MM-DD'). Drives ordering; the listing drops items without a string
+# date. Put the SAME date in the zh-CN variant too: the layer sorts the raw
+# documents before merging the locale variants, and an undated variant sorts
+# first — which would put the oldest posts at the top and show Chinese titles
+# on the English page.
+date: "2026-01-01"
 
-# tags [Optional]: News tags for categorization
-tags: [announcement]
+# tags [Optional]: Up to three are shown on the card
+tags:
+  - RMUL
+  - "2026"
 
-# description [Optional]: Short description for preview
-description: A demonstration news article showcasing all available frontmatter options
-
-# image [Optional]: News cover image path
-# Image location: /public/images/news/
-image: /images/logo.png
+# description [Optional but used]: One- or two-sentence summary shown on the
+# card and used as the meta description. REQUIRED in the zh-CN variant too —
+# descriptions are not inherited across locale variants.
+description: One or two sentences that say what happened, with the source date.
 ---
 
-## News Content
-
-Write your news content here. Markdown format is fully supported.
-
-### Subheading
-
-You can use all standard Markdown features:
-
-- Bullet points
-- **Bold text**
-- *Italic text*
-- [Links](https://example.com)
-
-> Blockquotes are also supported
-
-```code
-Code blocks work too
-```
-
-### Images
-
-Include images using standard Markdown syntax:
-
-![Alt text](/images/logo.png)
-
-### Conclusion
-
-Wrap up your news article here.
+Body: what happened, where and when; a blockquote of the official line where
+there is one; then a `Source:` (or `Sources:`) line linking the original
+page(s). Markdown is fully supported (headings, lists, tables, blockquotes).

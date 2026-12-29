@@ -1,69 +1,72 @@
 ---
 # ============================================================
-# Member Frontmatter Configuration Guide
+# Member Frontmatter Guide (AIM Robotics)
 # ============================================================
+# This file is hidden from every listing (`_hidden: true`).
+#
+# One profile per person at src/members/<category>/<handle>.md, plus a
+# <handle>.zh-CN.md sibling that carries the Chinese `name`, `role`, `title`,
+# `interests` and body (other fields are inherited from the default file).
+#
+# The folder name MUST equal the `category:` below. The route of a profile is
+# /members/<category>/<handle>; a flat src/members/<handle>.md would be served
+# at /members/<handle>, which the layer reserves for category pages, and the
+# profile would 404 ("Member category not found").
 
-# _hidden [Internal]: Hide this file from the members list
 _hidden: true
 
-# name [Required]: Full name of the member
-name: Demo Member
+# name [Required]: Display name (the person's public name or GitHub handle)
+name: Example Member
 
-# role [Optional]: Display role (shown on card)
-role: Research Position
+# role [Required in practice]: The published statement, WITH its date.
+# Keep it exactly as the source states it — never infer a current title.
+role: Example role (as reported by Source, Month Year)
 
-# title [Optional]: Academic title (e.g., PhD, MSc, BSc)
-title: PhD Candidate
+# title [Required in practice]: Set it to the SAME value as `role`. The
+# profile page prints `title || role`, and when `title` is absent Nuxt Content
+# derives one from the filename ("Cf Kwong"), which would then replace the
+# dated role. Never put an invented academic title here.
+title: Example role (as reported by Source, Month Year)
 
-# email [Optional]: Contact email
-email: demo@example.com
+# email / scholar / orcid [Optional]: Only when the person publishes them.
+# email:
+# scholar:
+# orcid:
 
-# scholar [Optional]: Google Scholar profile URL
-scholar: https://scholar.google.com/citations?user=xxxxx
+# image [Optional]: Profile photo. Leave unset: profiles without a photo get the
+# site's CSS-drawn triangle avatar, and this site does not publish photos of
+# members without their consent.
+# image:
 
-# orcid [Optional]: Bare ORCID iD (e.g. 0000-0001-2345-5678). Matching a
-# publication's `authors_orcid` entry cross-links this member with that paper.
-orcid: 0000-0000-0000-0000
+# category [Required]: One of the keys declared in nuxt.config.ts
+# (appConfig.markuxt.members.categories):
+#   - faculty   : supervising teachers
+#   - control   : Control group (控制组)
+#   - navigation: Navigation group (导航组)
+#   - algorithm : Algorithm group (算法组)
+#   - mechanic  : Mechanic group (机械组)
+#   - captains  : former team captains, as reported (dated)
+# The four groups follow the team's 2026–27 structure (see the rookie-course
+# README). Every category except `faculty` is `groupByRole: true`: each
+# member carries their own dated `role`, so a category page shows one
+# role-headed section per person (a horizontal card under a mono heading).
+# Only write a profile for someone with PUBLIC evidence: a UNNC News report,
+# a public README maintainer list, a public course README, or the commit
+# history of a public repository. Never guess a group; never publish a
+# Chinese name that is not public; never print an e-mail address.
+category: control
 
-# image [Optional]: Profile photo path
-# Recommended size: 400x400px (square)
-# Supported formats: WebP (recommended), JPG, PNG
-# Image location: alongside the markdown file in content/ (synced to public/_content/ at build time)
-image: /images/logo.png
+# order [Optional]: Sort order within the category (lower = earlier)
+order: 99
 
-# category [Required]: Member category. This template declares four in
-# nuxt.config.ts (members.categories) — there are no built-in defaults:
-#   - staff              : Faculty and staff members
-#   - research-students  : PhD and research students
-#   - research-assistants: Research assistants
-#   - alumni             : Former members
-# Customize or replace them freely; the `key` here must match a configured
-# category's `key` (see README → Member categories).
-category: research-students
-
-# order [Optional]: Sort order within category (lower = earlier)
-order: 999
-
-# interests [Optional]: Research interests
+# interests [Optional]: Chips shown under "Focus" (degree programme, the
+# repositories they maintain, etc.). The card shows the first three.
 interests:
-  - Research Interest One
-  - Research Interest Two
+  - Example interest
 ---
 
-## Biography
-
-Write a brief biography here. Markdown format is fully supported.
-
-### Research Interests
-
-Describe your research interests and current projects.
-
-### Education
-
-- PhD in Your Field, Your University, 2024
-- MSc in Your Field, Your University, 2020
-- BSc in Your Field, Your University, 2018
-
-### Publications
-
-List your key publications here or link to your Google Scholar profile.
+Body: what the person's public work is (link the repository pages on this
+site with paths like `/projects/<slug>` and the GitHub profiles with
+`https://github.com/<handle>`), then a `Source:` (or `Sources:`) line linking
+the public page(s) the statements come from, and a dating clause ("as
+published on …"). Markdown is fully supported.

@@ -1,91 +1,1431 @@
-/* Slate theme — overrides the default seaside color variables. */
+/* ============================================
+   AIM Robotics — monochrome "Swiss poster" theme for markuxt 0.1.41
+   Pure ink on paper: ink #111111, paper #ffffff, gray #8c8c8c (display only),
+   grid #d9d9d9 dashed guides, stripe #f2f2f2. Zero border radius. Dark mode is
+   the negative print (black canvas, white ink, white brand surfaces).
 
+   Cascade facts (framework.md §6): this file is concatenated AFTER the layer's
+   CSS, so equal-specificity rules win here; the layer's scoped component CSS is
+   loaded in separate files AFTER this one, so every restyle of a layer
+   component below is written one specificity step above its scoped rule.
+   The layer's dark block (`html[data-color-mode='dark']`, 0,1,1) beats `:root`,
+   so every colour token is redefined in the dark block too.
+   ============================================ */
+
+/* --------------------------------------------
+   1. Brand primitives + LIGHT mapping
+   -------------------------------------------- */
 :root {
-  --color-primary: #202939;
-  --color-primary-light: #384658;
-  --color-accent: #c46a2d;
-  --color-accent-hover: #a55420;
-  --color-secondary: #31748f;
-  --color-secondary-light: #67a9c2;
-  --color-bg: #f6f4ef;
-  --color-bg-alt: #fffdf9;
-  --color-text: #1f2937;
-  --color-text-muted: #6b7280;
-  --color-border: #e4dfd4;
+  /* brand primitives */
+  --aim-ink: #111111;
+  --aim-ink-soft: #444444;
+  --aim-gray: #8c8c8c;
+  --aim-grid: #d9d9d9;
+  --aim-stripe: #f2f2f2;
+  --aim-paper: #ffffff;
+  --aim-shadow-ink: #111111;
+  --aim-canvas-bg: #111111;
+  --aim-canvas-triangle-a: #ffffff;
+  --aim-canvas-triangle-b: #8c8c8c;
+  --aim-canvas-triangle-c: #444444;
 
-  --surface-brand: #202939;
-  --surface-brand-strong: #384658;
-  --page-grid-color: rgb(32 41 57 / 0.022);
-  --page-grid-color-strong: rgb(32 41 57 / 0.036);
-  --header-bg: rgb(246 244 239 / 0.9);
-  --header-bg-strong: rgb(255 253 249 / 0.96);
-  --header-shadow: 0 2px 20px rgb(32 41 57 / 0.1);
-  --nav-hover-bg: rgb(196 106 45 / 0.1);
-  --accent-soft: rgb(196 106 45 / 0.13);
-  --accent-shadow: 0 10px 20px -5px rgb(196 106 45 / 0.34);
-  --accent-shadow-soft: 0 4px 12px rgb(196 106 45 / 0.24);
-  --mermaid-node-bg: #eef1f4;
-  --mermaid-node-border: #31748f;
-  --mermaid-node-text: #202939;
-  --mermaid-line: #6b7280;
+  /* --color-* */
+  --color-primary: #111111;
+  --color-primary-light: #2b2b2b;
+  --color-accent: #111111;
+  --color-accent-hover: #000000;
+  --color-secondary: #444444;
+  --color-secondary-light: #6b6b6b;
+  --color-bg: #ffffff;
+  --color-bg-alt: #f2f2f2;
+  --color-text: #111111;
+  --color-text-muted: #5f5f5f;
+  --color-border: #d9d9d9;
+
+  /* --color-on-* (the layer never redefines these in dark mode) */
+  --color-on-primary: #ffffff;
+  --color-on-secondary: #ffffff;
+  --color-on-accent: #ffffff;
+  --color-on-brand: #ffffff;
+  --color-on-brand-muted: rgb(255 255 255 / 0.78);
+  --color-on-brand-soft: rgb(255 255 255 / 0.32);
+
+  /* --surface-* */
+  --surface-brand: #111111;
+  --surface-brand-strong: #2b2b2b;
+  --surface-raised: #ffffff;
+  --surface-soft: rgb(255 255 255 / 0.6);
+  --surface-soft-strong: rgb(255 255 255 / 0.85);
+  --surface-frosted: rgb(255 255 255 / 0.92);
+  --surface-frosted-strong: rgb(255 255 255 / 0.98);
+  --surface-overlay: rgb(17 17 17 / 0.72);
+  --surface-media-overlay: rgb(17 17 17 / 0.85);
+  --surface-code: #f2f2f2;
+  --surface-code-header: #e6e6e6;
+  --surface-code-hover: rgb(17 17 17 / 0.06);
+  --surface-code-line: #f2f2f2;
+  --surface-table-row-alt: #f2f2f2;
+
+  /* --page-grid-* (kept for completeness; the body grid is removed in §3) */
+  --page-grid-color: rgb(17 17 17 / 0.04);
+  --page-grid-color-strong: rgb(17 17 17 / 0.07);
+
+  /* --header-*: the header is an ink bar in both modes */
+  --header-bg: rgb(17 17 17 / 0.92);
+  --header-bg-strong: #111111;
+  --header-shadow: 0 1px 0 rgb(255 255 255 / 0.12);
+  --nav-hover-bg: rgb(255 255 255 / 0.12);
+
+  /* --accent-* */
+  --accent-soft: rgb(17 17 17 / 0.08);
+  --accent-shadow: 4px 4px 0 var(--aim-gray);
+  --accent-shadow-soft: 2px 2px 0 var(--aim-grid);
+  --control-shadow: 0 0 0 1px var(--color-border);
+
+  /* --carousel-* (the layer Hero is not rendered) */
+  --carousel-dot: rgb(255 255 255 / 0.5);
+  --carousel-dot-hover: rgb(255 255 255 / 0.8);
+  --carousel-progress-track: rgb(255 255 255 / 0.2);
+
+  /* --footer-* (the footer is a brand surface: ink in light mode) */
+  --footer-link: rgb(255 255 255 / 0.8);
+  --footer-link-muted: rgb(255 255 255 / 0.7);
+  --footer-border: rgb(255 255 255 / 0.16);
+
+  /* --status-*: four grey steps; text always ≥ 4.5:1 on its background */
+  --status-open-bg: #ffffff;
+  --status-open-text: #111111;
+  --status-open-solid: #8c8c8c;
+  --status-ongoing-bg: #d9d9d9;
+  --status-ongoing-text: #111111;
+  --status-ongoing-solid: #111111;
+  --status-completed-bg: #8c8c8c;
+  --status-completed-text: #111111;
+  --status-completed-solid: #444444;
+  --status-maintained-bg: #111111;
+  --status-maintained-text: #ffffff;
+  --status-maintained-solid: #111111;
+
+  --code-success: #111111;
+  --mermaid-node-bg: #ffffff;
+  --mermaid-node-border: #111111;
+  --mermaid-node-text: #111111;
+  --mermaid-line: #5f5f5f;
 }
 
+/* --------------------------------------------
+   2. DARK mapping — the negative print
+   -------------------------------------------- */
 html[data-color-mode='dark'] {
-  --color-primary: #e6edf3;
-  --color-primary-light: #b8c6d4;
-  --color-accent: #e39a64;
-  --color-accent-hover: #efb27f;
-  --color-secondary: #5ba6c3;
-  --color-secondary-light: #8cc4d8;
-  --color-bg: #101316;
-  --color-bg-alt: #1a2329;
-  --color-text: #ebeff3;
-  --color-text-muted: #9aa8b4;
-  --color-border: #33404a;
-  --surface-brand: #202939;
-  --surface-brand-strong: #384658;
-  --page-grid-color: rgb(91 166 195 / 0.045);
-  --page-grid-color-strong: rgb(91 166 195 / 0.075);
-  --header-bg: rgb(16 19 22 / 0.82);
-  --header-bg-strong: rgb(26 35 41 / 0.94);
-  --header-shadow: 0 14px 40px rgb(0 0 0 / 0.24);
-  --nav-hover-bg: rgb(91 166 195 / 0.12);
-  --accent-soft: rgb(227 154 100 / 0.18);
-  --accent-shadow: 0 12px 24px -6px rgb(227 154 100 / 0.24);
-  --accent-shadow-soft: 0 4px 16px rgb(227 154 100 / 0.16);
-  --mermaid-node-bg: #20303a;
-  --mermaid-node-border: #5ba6c3;
-  --mermaid-node-text: #ebeff3;
-  --mermaid-line: #9aa8b4;
+  --aim-ink: #ffffff;
+  --aim-ink-soft: #c4c4c4;
+  --aim-gray: #8c8c8c;
+  --aim-grid: #333333;
+  --aim-stripe: #161616;
+  --aim-paper: #0a0a0a;
+  --aim-shadow-ink: #8c8c8c;
+  --aim-canvas-bg: #ffffff;
+  --aim-canvas-triangle-a: #111111;
+  --aim-canvas-triangle-b: #8c8c8c;
+  --aim-canvas-triangle-c: #c4c4c4;
+
+  --color-primary: #ffffff;
+  --color-primary-light: #c4c4c4;
+  --color-accent: #ffffff;
+  --color-accent-hover: #ffffff;
+  --color-secondary: #c4c4c4;
+  --color-secondary-light: #9a9a9a;
+  --color-bg: #0a0a0a;
+  --color-bg-alt: #161616;
+  --color-text: #f2f2f2;
+  --color-text-muted: #a3a3a3;
+  --color-border: #333333;
+
+  --color-on-primary: #111111;
+  --color-on-secondary: #111111;
+  --color-on-accent: #111111;
+  --color-on-brand: #111111;
+  --color-on-brand-muted: rgb(17 17 17 / 0.78);
+  --color-on-brand-soft: rgb(17 17 17 / 0.36);
+
+  --surface-brand: #ffffff;
+  --surface-brand-strong: #e6e6e6;
+  --surface-raised: #1a1a1a;
+  --surface-soft: rgb(26 26 26 / 0.66);
+  --surface-soft-strong: rgb(26 26 26 / 0.85);
+  --surface-frosted: rgb(20 20 20 / 0.9);
+  --surface-frosted-strong: rgb(24 24 24 / 0.96);
+  --surface-overlay: rgb(0 0 0 / 0.78);
+  --surface-media-overlay: rgb(255 255 255 / 0.85);
+  --surface-code: #161616;
+  --surface-code-header: #222222;
+  --surface-code-hover: rgb(255 255 255 / 0.08);
+  --surface-code-line: #161616;
+  --surface-table-row-alt: #161616;
+
+  --page-grid-color: rgb(255 255 255 / 0.045);
+  --page-grid-color-strong: rgb(255 255 255 / 0.08);
+
+  --header-bg: rgb(10 10 10 / 0.92);
+  --header-bg-strong: #0a0a0a;
+  --header-shadow: 0 1px 0 rgb(255 255 255 / 0.12);
+  --nav-hover-bg: rgb(255 255 255 / 0.12);
+
+  --accent-soft: rgb(255 255 255 / 0.1);
+  --accent-shadow: 4px 4px 0 var(--aim-gray);
+  --accent-shadow-soft: 2px 2px 0 var(--aim-grid);
+  --control-shadow: 0 0 0 1px var(--color-border);
+
+  --carousel-dot: rgb(17 17 17 / 0.4);
+  --carousel-dot-hover: rgb(17 17 17 / 0.7);
+  --carousel-progress-track: rgb(17 17 17 / 0.2);
+
+  --footer-link: rgb(17 17 17 / 0.8);
+  --footer-link-muted: rgb(17 17 17 / 0.7);
+  --footer-border: rgb(17 17 17 / 0.16);
+
+  --status-open-bg: #2a2a2a;
+  --status-open-text: #ffffff;
+  --status-open-solid: #8c8c8c;
+  --status-ongoing-bg: #444444;
+  --status-ongoing-text: #ffffff;
+  --status-ongoing-solid: #ffffff;
+  --status-completed-bg: #8c8c8c;
+  --status-completed-text: #111111;
+  --status-completed-solid: #bbbbbb;
+  --status-maintained-bg: #ffffff;
+  --status-maintained-text: #111111;
+  --status-maintained-solid: #ffffff;
+
+  --code-success: #ffffff;
+  --mermaid-node-bg: #161616;
+  --mermaid-node-border: #ffffff;
+  --mermaid-node-text: #f2f2f2;
+  --mermaid-line: #a3a3a3;
 }
 
-@media (prefers-color-scheme: dark) {
-  html[data-color-mode='auto'] {
-    --color-primary: #e6edf3;
-    --color-primary-light: #b8c6d4;
-    --color-accent: #e39a64;
-    --color-accent-hover: #efb27f;
-    --color-secondary: #5ba6c3;
-    --color-secondary-light: #8cc4d8;
-    --color-bg: #101316;
-    --color-bg-alt: #1a2329;
-    --color-text: #ebeff3;
-    --color-text-muted: #9aa8b4;
-    --color-border: #33404a;
-    --surface-brand: #202939;
-    --surface-brand-strong: #384658;
-    --page-grid-color: rgb(91 166 195 / 0.045);
-    --page-grid-color-strong: rgb(91 166 195 / 0.075);
-    --header-bg: rgb(16 19 22 / 0.82);
-    --header-bg-strong: rgb(26 35 41 / 0.94);
-    --header-shadow: 0 14px 40px rgb(0 0 0 / 0.24);
-    --nav-hover-bg: rgb(91 166 195 / 0.12);
-    --accent-soft: rgb(227 154 100 / 0.18);
-    --accent-shadow: 0 12px 24px -6px rgb(227 154 100 / 0.24);
-    --accent-shadow-soft: 0 4px 16px rgb(227 154 100 / 0.16);
-    --mermaid-node-bg: #20303a;
-    --mermaid-node-border: #5ba6c3;
-    --mermaid-node-text: #ebeff3;
-    --mermaid-line: #9aa8b4;
+/* --------------------------------------------
+   3. Base
+   -------------------------------------------- */
+/* The ledger's zebra stripes replace the layer's 40 px body grid. */
+body {
+  background-image: none;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 900;
+}
+
+/* Marp ink-square list markers (the layer's rules carry !important too;
+   equal specificity, later source order → ours win). */
+ul > li::before {
+  content: '' !important;
+  width: 10px;
+  height: 10px;
+  top: 0.55em;
+  background: var(--color-primary);
+}
+
+ol > li::before {
+  color: var(--color-primary) !important;
+  font-family: var(--font-mono);
+}
+
+/* Keyboard focus: the layer ships no focus style (browser default only), so
+   every interactive element gets one monochrome ring — ink on paper, white on
+   the ink header bar (both modes) and on the brand surfaces (hero, footer).
+   :where() keeps the base rule at zero specificity. */
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.footer :focus-visible,
+.aim-hero :focus-visible {
+  outline-color: var(--color-on-brand);
+}
+
+.header__nav :focus-visible,
+.header__logo:focus-visible,
+.header__toggle:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* --------------------------------------------
+   4. Layer components — restyle (no overrides)
+   -------------------------------------------- */
+
+/* ---- header: ink bar in both modes (white wordmark, white links) ---- */
+.header .header__logo .header__logo-img {
+  width: 72px;
+  height: 32px;
+}
+
+.header .header__logo .header__logo-text {
+  display: none;
+}
+
+.header .header__toggle .header__hamburger span {
+  background: #ffffff;
+}
+
+.header .header__nav .header__link {
+  color: rgb(255 255 255 / 0.78);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.header .header__nav .header__link:hover {
+  color: #ffffff;
+  background: var(--nav-hover-bg);
+}
+
+.header .header__nav .header__link--active {
+  color: #ffffff;
+}
+
+.header .header__nav .header__link--active::after {
+  background: #ffffff;
+  width: 100%;
+  height: 2px;
+  border-radius: 0;
+}
+
+.header .header__nav .lang-switcher {
+  background: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 255 255 / 0.24);
+  box-shadow: none;
+}
+
+.header .header__nav .lang-switcher__btn {
+  color: rgb(255 255 255 / 0.72);
+  font-family: var(--font-mono);
+}
+
+.header .header__nav .lang-switcher__btn:hover {
+  color: #ffffff;
+}
+
+.header .header__nav .lang-switcher__btn--active,
+.header .header__nav .lang-switcher__btn--active:hover {
+  background: #ffffff;
+  color: #111111;
+}
+
+.header .header__nav .color-mode-toggle {
+  background: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 255 255 / 0.24);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.header .header__nav .color-mode-toggle:hover {
+  background: rgb(255 255 255 / 0.18);
+  box-shadow: none;
+}
+
+header.header.header--scrolled {
+  border-bottom-color: rgb(255 255 255 / 0.14);
+}
+
+/* the mobile dropdown (.header__mobile-nav) is --surface-raised in both modes:
+   its links and controls keep the token colours untouched */
+.header .header__mobile-link {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.header .header__mobile-nav .lang-switcher,
+.header .header__mobile-nav .color-mode-toggle {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.header .header__mobile-nav .lang-switcher__btn {
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 640px) {
+  .header .header__logo .header__logo-img {
+    width: 54px;
+    height: 24px;
+  }
+}
+
+/* ---- global buttons / cards / badges ---- */
+.btn {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn-secondary {
+  color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.card {
+  border-radius: 0;
+}
+
+.badge {
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+}
+
+/* ---- member cards: no rotate on hover; CSS triangle avatar when no photo ---- */
+article.member-card.member-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+article.member-card.member-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-secondary);
+  box-shadow: var(--shadow-lg);
+}
+
+article.member-card .member-card__image-wrapper,
+div.profile-header__image-inner.profile-header__image-inner {
+  position: relative;
+}
+
+article.member-card .member-card__image-wrapper:not(:has(.prog-img))::before,
+div.profile-header__image-inner:not(:has(.prog-img))::before {
+  /* CSS-drawn triangle avatar for members without a photo — mode-aware, no asset */
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 40%;
+  aspect-ratio: 1;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: var(--color-on-brand);
+}
+
+article.member-card .member-card__image-wrapper:not(:has(.prog-img))::after,
+div.profile-header__image-inner:not(:has(.prog-img))::after {
+  /* a second, outlined facet — the wordmark's cut A */
+  content: '';
+  position: absolute;
+  left: 12%;
+  bottom: 18%;
+  width: 26%;
+  aspect-ratio: 1;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: var(--color-on-brand-soft);
+}
+
+div.profile-header__image-inner:not(:has(.prog-img)) {
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(135deg, var(--surface-brand) 0%, var(--surface-brand-strong) 100%);
+}
+
+a.member-card__action.member-card__action,
+a.profile-header__action.profile-header__action {
+  border-radius: 0;
+}
+
+/* ---- news cards: dashed frame, mono date ---- */
+article.news-card.news-card {
+  background: var(--color-bg);
+  border: 1px dashed var(--color-primary);
+}
+
+article.news-card.news-card:hover {
+  border-color: var(--color-primary);
+  border-style: solid;
+  box-shadow: var(--shadow-lg);
+}
+
+article.news-card .news-card__date {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+article.news-card .news-card__title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+article.news-card.news-card:hover .news-card__title {
+  color: var(--color-primary);
+}
+
+article.news-card .news-card__tag {
+  border: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+}
+
+/* ---- section titles on inner pages ---- */
+.section-title.section-title .section-title__overline {
+  font-family: var(--font-mono);
+  color: var(--color-text-muted);
+}
+
+.section-title.section-title .section-title__title {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.section-title.section-title .section-title__description {
+  color: var(--color-text-muted);
+}
+
+.section-title.section-title div.section-title__line {
+  height: 2px;
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--color-primary) 0 6px, transparent 6px 10px);
+}
+
+/* ---- members listing ---- */
+div.members-category.members-category .members-category__title {
+  border-bottom-style: dashed;
+  font-weight: 900;
+}
+
+.members-listing .members-role .members-role__title {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+a.filter-btn.filter-btn {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--color-bg);
+}
+
+a.filter-btn.filter-btn--active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+a.filter-btn.filter-btn--active:hover {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+}
+
+/* ---- role sections that hold a single member (groupByRole): a compact
+   horizontal card, so a group whose members each carry their own dated role
+   reads as a ledger instead of a column of tall portrait cards ---- */
+.members-listing .members-role .members-grid:has(> article.member-card.member-card:only-child) {
+  grid-template-columns: minmax(0, 640px);
+}
+
+.members-listing .members-role .members-grid > article.member-card.member-card:only-child {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+}
+
+.members-listing .members-role .members-grid > article.member-card.member-card:only-child .member-card__image-wrapper {
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 168px;
+}
+
+.members-listing .members-role .members-grid > article.member-card.member-card:only-child .member-card__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* the section heading already states the role */
+.members-listing .members-role .members-grid > article.member-card.member-card:only-child .member-card__role {
+  display: none;
+}
+
+/* wide screens: the role sections of a category page flow in two columns
+   (the flat /members grid has no role sections and is untouched) */
+@media (min-width: 1024px) {
+  .members-listing.members-listing:has(.members-role) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--spacing-2xl);
+    row-gap: var(--spacing-xl);
+    align-items: start;
+  }
+
+  .members-listing.members-listing:has(.members-role) .members-filter {
+    grid-column: 1 / -1;
+  }
+
+  .members-listing.members-listing:has(.members-role) .members-role {
+    margin-bottom: 0;
+  }
+
+  .members-listing .members-role .members-grid:has(> article.member-card.member-card:only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .members-listing .members-role .members-grid:has(> article.member-card.member-card:only-child) {
+    grid-template-columns: minmax(0, 420px);
+  }
+
+  .members-listing .members-role .members-grid > article.member-card.member-card:only-child {
+    display: block;
+  }
+
+  .members-listing .members-role .members-grid > article.member-card.member-card:only-child .member-card__image-wrapper {
+    aspect-ratio: 3 / 4;
+    height: auto;
+    min-height: 0;
+  }
+
+  .members-listing .members-role .members-grid > article.member-card.member-card:only-child .member-card__role {
+    display: block;
+  }
+}
+
+/* ---- projects: square cards, monochrome status badges, hard shadows ---- */
+div.status-filter.status-filter {
+  background: var(--color-bg);
+  border-style: dashed;
+}
+
+a.project-card.project-card {
+  background: var(--color-bg);
+}
+
+a.project-card.project-card:hover {
+  border-color: var(--color-secondary);
+  box-shadow: var(--shadow-lg);
+}
+
+div.project-card__image-placeholder.project-card__image-placeholder {
+  position: relative;
+  color: var(--color-on-brand);
+}
+
+div.project-card__image-placeholder.project-card__image-placeholder::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 72px;
+  height: 64px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: var(--color-on-brand-soft);
+}
+
+div.project-card__image-placeholder svg {
+  position: relative;
+  z-index: 1;
+}
+
+a.project-card .project-card__title {
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+span.status-badge.status-badge {
+  font-family: var(--font-mono);
+  border: 1px solid currentColor;
+}
+
+button.status-filter__btn.status-filter__btn {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+span.tooltip.tooltip {
+  border-radius: 0;
+  font-family: var(--font-mono);
+}
+
+/* ---- positions ---- */
+div.positions-intro.positions-intro {
+  border-left: 4px solid var(--color-primary);
+  background: var(--color-bg-alt);
+}
+
+a.position-card.position-card {
+  background: var(--color-bg);
+}
+
+a.position-card.position-card:hover {
+  border-color: var(--color-secondary);
+  box-shadow: var(--shadow-lg);
+}
+
+a.position-card .position-card__title {
+  font-weight: 900;
+}
+
+/* ---- detail pages: no floating blobs, square back buttons ---- */
+span.member-profile__shape.member-profile__shape,
+span.project__shape.project__shape,
+span.position__shape.position__shape {
+  display: none;
+}
+
+main.member-profile-page .member-profile__pattern,
+main.project-page .project__pattern,
+main.position-page .position__pattern {
+  background-image: none;
+}
+
+main.member-profile-page .member-profile__bg,
+main.project-page .project__bg,
+main.position-page .position__bg {
+  background: var(--color-bg);
+}
+
+a.member-profile__back.member-profile__back,
+a.project__back.project__back,
+a.position__back.position__back,
+.back-link.back-link {
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+main.member-profile-page .profile-header__badge,
+main.project-page .project-header__badge,
+main.position-page .position-header__badge {
+  align-self: flex-start;
+  border-radius: 0;
+  box-shadow: none;
+  font-family: var(--font-mono);
+}
+
+/* the category badge on a profile is a flat ink tag (no status steps there) */
+main.member-profile-page .profile-header__badge {
+  background: var(--color-primary);
+}
+
+/* content cards on detail pages: flat ink header bars instead of gradients */
+main.member-profile-page .profile-section__header,
+main.project-page .project-section__header,
+main.position-page .position-section__header {
+  background: var(--surface-brand);
+}
+
+/* links inside rendered Markdown: the layer colours them --color-secondary,
+   which sits next to the text colour here, and draws no underline — give
+   them the site's dashed underline (solid on hover) */
+main.member-profile-page .profile-section__body--content a,
+main.project-page .project-section__body--content a,
+main.position-page .position-section__body--content a,
+.news-post-page .news-post__content a {
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: var(--color-secondary);
+  text-underline-offset: 3px;
+}
+
+main.member-profile-page .profile-section__body--content a:hover,
+main.project-page .project-section__body--content a:hover,
+main.position-page .position-section__body--content a:hover,
+.news-post-page .news-post__content a:hover {
+  text-decoration-style: solid;
+  text-decoration-color: currentColor;
+}
+
+/* ---- inner-page top spacing below the fixed header ---- */
+div.members-page.members-page,
+div.projects-page.projects-page,
+div.news-page.news-page,
+div.positions-page.positions-page,
+div.publications-page.publications-page {
+  padding-top: var(--spacing-3xl);
+}
+
+/* --------------------------------------------
+   5. AIM primitives (shared chrome for the custom home)
+   -------------------------------------------- */
+.aim-sec {
+  position: relative;
+  padding-block: var(--spacing-4xl);
+  scroll-margin-top: calc(var(--header-height) + 16px);
+  overflow: clip;
+}
+
+.aim-sec--stripe {
+  background: var(--color-bg-alt);
+}
+
+.aim-sec::before {
+  content: '';
+  position: absolute;
+  inset: var(--spacing-lg) var(--aim-guide);
+  border-left: 2px dashed var(--aim-grid);
+  border-right: 2px dashed var(--aim-grid);
+  pointer-events: none;
+}
+
+.js .aim-sec.aim-reveal::before {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.8s var(--ease-out);
+}
+
+.js .aim-sec.aim-reveal.is-in::before {
+  clip-path: inset(0);
+}
+
+.aim-sec__index {
+  position: absolute;
+  top: var(--spacing-md);
+  right: calc(var(--aim-guide) + 8px);
+  font: 500 0.75rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.aim-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--surface-brand);
+  color: var(--color-on-brand);
+  font: 800 0.8125rem/1.5 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+html:lang(zh-CN) .aim-tag {
+  letter-spacing: 0.1em;
+}
+
+.aim-rule {
+  height: 0;
+  border-top: 2px dashed var(--aim-grid);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.8s var(--ease-out);
+}
+
+.is-in .aim-rule,
+.aim-rule.is-in {
+  clip-path: inset(0);
+}
+
+.aim-photo .prog-img {
+  display: block;
+  width: 100%;
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.4s ease;
+}
+
+.aim-photo:hover .prog-img,
+.aim-photo:focus-within .prog-img {
+  filter: none;
+}
+
+.aim-photo figcaption {
+  margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-sm);
+  border-top: 1px dashed var(--aim-grid);
+  font: 400 0.75rem/1.5 var(--font-mono);
+  color: var(--color-text-muted);
+}
+
+/* outlined / solid display words (Latin strings; the JOIN word may be CJK) */
+.aim-mega {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3.5rem, 12.5vw, 12rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+html:lang(zh-CN) .aim-mega {
+  letter-spacing: 0;
+}
+
+.aim-mega--sec {
+  font-size: clamp(4rem, 15vw, 14rem);
+}
+
+.aim-mega--outline {
+  color: var(--color-primary);
+  -webkit-text-stroke: var(--aim-stroke) var(--color-primary);
+}
+
+/*
+  Hero words are always drawn white and blended with `difference` against the
+  canvas: ink → white, a white facet → inverted to black, dark canvas → black.
+  One rule serves both colour modes without reading a token in JS.
+*/
+.aim-hero .aim-mega {
+  color: #ffffff;
+  -webkit-text-stroke-color: #ffffff;
+  mix-blend-mode: difference;
+}
+
+.aim-hero .aim-mega--solid {
+  -webkit-text-stroke: 0 #ffffff;
+}
+
+.aim-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+html:lang(zh-CN) .aim-h2 {
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.aim-h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 900;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.aim-lead {
+  font-size: 1.25rem;
+  line-height: 1.55;
+  max-width: 60ch;
+  color: var(--color-text);
+}
+
+.aim-small {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+/* mono footnote under a ledger/grid; its links are dashed-underlined */
+.aim-note {
+  max-width: 60ch;
+  margin: 0;
+  font: 400 0.8125rem/2 var(--font-mono);
+  color: var(--color-text-muted);
+}
+
+.aim-note a {
+  color: var(--color-secondary);
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-underline-offset: 3px;
+}
+
+.aim-note a:hover {
+  color: var(--color-primary);
+}
+
+.aim-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+html:lang(zh-CN) .aim-mono {
+  letter-spacing: 0.08em;
+}
+
+/* repository-card grid (AimRepoCard): three columns, the cards' hover and
+   reveal rules live in the card component */
+.aim-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-lg);
+}
+
+@media (max-width: 1023px) {
+  .aim-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .aim-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* buttons (the home uses these; layer pages use .btn*) */
+.aim-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  min-height: var(--touch-target-size);
+  padding: 0 var(--spacing-lg);
+  border: 2px solid var(--color-primary);
+  background: transparent;
+  font: 600 0.8125rem/1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.aim-btn--solid {
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.aim-btn--solid:hover,
+.aim-btn--solid:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--aim-gray);
+}
+
+.aim-btn--outline {
+  color: var(--color-primary);
+}
+
+.aim-btn--outline:hover,
+.aim-btn--outline:focus-visible {
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+/* on brand surfaces (hero, footer): colours follow --color-on-brand so dark mode stays correct */
+.aim-btn--onbrand {
+  border-color: var(--color-on-brand);
+  color: var(--color-on-brand);
+}
+
+.aim-btn--onbrand.aim-btn--solid {
+  background: var(--color-on-brand);
+  color: var(--surface-brand);
+}
+
+.aim-btn--onbrand.aim-btn--outline:hover {
+  background: var(--color-on-brand);
+  color: var(--surface-brand);
+}
+
+.aim-btn--onbrand.aim-btn--solid:hover {
+  box-shadow: 4px 4px 0 var(--color-on-brand-soft);
+}
+
+.aim-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.aim-btn--onbrand:focus-visible {
+  outline-color: var(--color-on-brand);
+}
+
+/* the ledger table (Marp ink-headed table) */
+.aim-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid var(--color-primary);
+}
+
+.aim-table th {
+  background: var(--color-primary);
+  color: var(--color-bg);
+  font: 800 0.75rem/1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: left;
+  padding: 12px 16px;
+  border: 2px solid var(--color-primary);
+}
+
+.aim-table td {
+  padding: 14px 16px;
+  border: 2px solid var(--color-primary);
+  vertical-align: top;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.aim-table tbody tr:nth-child(even) td {
+  background: var(--color-bg-alt);
+}
+
+.aim-table__season {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.aim-table__result {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+.aim-table__source a {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-style: dashed;
+}
+
+.aim-table tbody tr:hover td,
+.aim-table tbody tr:focus-within td,
+.aim-table .tr--latest td {
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+/* Column widths: the Source column fits "RoboMaster award list, 2025 ↗" on one line */
+.aim-table th:nth-child(1) {
+  width: 9%;
+}
+
+.aim-table th:nth-child(2) {
+  width: 32%;
+}
+
+.aim-table th:nth-child(3) {
+  width: 36%;
+}
+
+.aim-table th:nth-child(4) {
+  width: 23%;
+}
+
+@media (max-width: 768px) {
+  .aim-table thead {
+    display: none;
+  }
+
+  .aim-table,
+  .aim-table tbody,
+  .aim-table tr,
+  .aim-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .aim-table td {
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .aim-table td::before {
+    content: attr(data-label);
+    display: block;
+    font: 700 0.6875rem/1.6 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+  }
+}
+
+/* mode-aware wordmark: the variant is chosen by CSS only (no JS, no hydration risk) */
+.aim-wordmark {
+  display: inline-block;
+}
+
+.aim-wordmark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* page surface (paper): black wordmark on white paper in light, white wordmark on black canvas in dark */
+.aim-wordmark[data-surface='page'] .aim-wordmark__img--light,
+.aim-wordmark:not([data-surface]) .aim-wordmark__img--light {
+  display: none;
+}
+
+.aim-wordmark[data-surface='page'] .aim-wordmark__img--dark,
+.aim-wordmark:not([data-surface]) .aim-wordmark__img--dark {
+  display: block;
+}
+
+html[data-color-mode='dark'] .aim-wordmark[data-surface='page'] .aim-wordmark__img--light,
+html[data-color-mode='dark'] .aim-wordmark:not([data-surface]) .aim-wordmark__img--light {
+  display: block;
+}
+
+html[data-color-mode='dark'] .aim-wordmark[data-surface='page'] .aim-wordmark__img--dark,
+html[data-color-mode='dark'] .aim-wordmark:not([data-surface]) .aim-wordmark__img--dark {
+  display: none;
+}
+
+/* brand surface (hero, footer — ink in light, white in dark): the reverse */
+.aim-wordmark[data-surface='brand'] .aim-wordmark__img--light {
+  display: block;
+}
+
+.aim-wordmark[data-surface='brand'] .aim-wordmark__img--dark {
+  display: none;
+}
+
+html[data-color-mode='dark'] .aim-wordmark[data-surface='brand'] .aim-wordmark__img--light {
+  display: none;
+}
+
+html[data-color-mode='dark'] .aim-wordmark[data-surface='brand'] .aim-wordmark__img--dark {
+  display: block;
+}
+
+/* --------------------------------------------
+   6. Scroll reveal — progressive under html.js, one-shot via IntersectionObserver
+   -------------------------------------------- */
+.js .aim-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.6s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+.js .aim-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.js .aim-reveal.aim-reveal--bare {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/*
+  Reveal targets that also invert on hover: one transition list for both jobs.
+  opacity/transform carry the reveal (and its stagger), the colour properties
+  respond immediately — and no hover state may use transform or opacity.
+*/
+.js .aim-reveal.aim-hover {
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.6s var(--ease-out),
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+  transition-delay:
+    calc(var(--i, 0) * 80ms),
+    calc(var(--i, 0) * 80ms),
+    0s,
+    0s,
+    0s,
+    0s;
+}
+
+.js .aim-reveal .aim-rule {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.8s var(--ease-out);
+}
+
+.js .aim-reveal.is-in .aim-rule {
+  clip-path: inset(0);
+}
+
+.js .aim-reveal .aim-tag {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.4s var(--ease-out) 0.1s;
+}
+
+.js .aim-reveal.is-in .aim-tag {
+  clip-path: inset(0);
+}
+
+.js .aim-reveal .aim-mega--outline {
+  color: transparent;
+  transition: color 0.9s var(--ease-out) 0.15s;
+}
+
+.js .aim-reveal.is-in .aim-mega--outline {
+  color: var(--color-primary);
+}
+
+/* --------------------------------------------
+   7. Hero load sequence — transitions gated by .js + a one-time .is-loaded class
+   -------------------------------------------- */
+.js .aim-hero .aim-field {
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+}
+
+.js .aim-hero .aim-tag {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.4s var(--ease-out) 0.2s;
+}
+
+.js .aim-hero .aim-mega--solid {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.7s var(--ease-out) 0.3s,
+    transform 0.7s var(--ease-out) 0.3s;
+}
+
+.js .aim-hero .aim-mega--outline {
+  color: transparent;
+  transition: color 0.9s var(--ease-out) 0.6s;
+}
+
+.js .aim-hero .aim-lead,
+.js .aim-hero .aim-hero__actions > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.6s var(--ease-out);
+  transition-delay: calc(1.2s + var(--i, 0) * 80ms);
+}
+
+.js .aim-hero .aim-rule {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.8s var(--ease-out) 1.5s;
+}
+
+.js .aim-hero .aim-hero__sig {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.8s var(--ease-out) 1.7s;
+}
+
+.js .aim-hero .aim-hero__scroll {
+  opacity: 0;
+  transition: opacity 0.6s ease-out 2s;
+}
+
+.js .aim-hero.is-loaded :is(.aim-field, .aim-lead, .aim-hero__actions > *, .aim-mega--solid, .aim-hero__scroll) {
+  opacity: 1;
+  transform: none;
+}
+
+.js .aim-hero.is-loaded :is(.aim-tag, .aim-rule, .aim-hero__sig) {
+  clip-path: inset(0);
+}
+
+.js .aim-hero.is-loaded .aim-mega--outline {
+  color: #ffffff;
+}
+
+/* after the entrance, hovering the words swaps outlined ↔ solid (400 ms) */
+.js .aim-hero.is-loaded .aim-hero__words .aim-mega {
+  transition: color 0.4s ease;
+}
+
+.js .aim-hero.is-loaded .aim-hero__words:hover .aim-mega--outline {
+  color: transparent;
+}
+
+.js .aim-hero.is-loaded .aim-hero__words:hover .aim-mega--solid {
+  color: transparent;
+  -webkit-text-stroke: var(--aim-stroke) #ffffff;
+}
+
+/* --------------------------------------------
+   8. Keyframes — the theme's only CSS animation (its other motion is
+   transitions): the hero's scroll-hint arrow bobs. The layer's reduced-motion
+   switch shortens it and §9 removes it.
+   -------------------------------------------- */
+.js .aim-hero.is-loaded .aim-hero__scroll span {
+  display: inline-block;
+  animation: aimBob 1.6s var(--ease-in-out) infinite;
+}
+
+@keyframes aimBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* --------------------------------------------
+   9. Reduced motion — the layer's kill-switch covers CSS durations; it does
+   not cover elements parked at opacity 0 by a transition, nor JS motion
+   (the canvas and the reveal composable gate themselves).
+   -------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .js .aim-reveal,
+  .js .aim-reveal .aim-tag,
+  .js .aim-reveal .aim-mega--outline,
+  .js .aim-reveal .aim-rule,
+  .js .aim-sec.aim-reveal::before {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+
+  .aim-reveal .aim-mega--outline {
+    color: var(--color-primary) !important;
+  }
+
+  .js .aim-hero :is(.aim-field, .aim-lead, .aim-hero__actions > *, .aim-mega--solid, .aim-tag, .aim-rule, .aim-hero__scroll) {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+
+  .js .aim-hero .aim-hero__sig {
+    clip-path: none;
+    transition: none;
+  }
+
+  .js .aim-hero .aim-mega--outline {
+    color: #ffffff;
+    transition: none;
+  }
+
+  .js .aim-hero.is-loaded .aim-hero__words:hover .aim-mega--outline {
+    color: transparent;
+  }
+
+  .js .aim-hero.is-loaded .aim-hero__words:hover .aim-mega--solid {
+    color: transparent;
+  }
+
+  .aim-rule,
+  .aim-photo .prog-img {
+    transition: none;
+  }
+
+  .js .aim-hero.is-loaded .aim-hero__scroll span {
+    animation: none;
   }
 }

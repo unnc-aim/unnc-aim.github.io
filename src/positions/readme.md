@@ -1,40 +1,36 @@
 ---
-# Position Frontmatter Configuration Guide (hidden template example)
+# Position Frontmatter Guide (AIM Robotics)
+# This file is hidden from the positions list (`_hidden: true`). One file per
+# recruitment route under src/positions/<slug>.md, plus a <slug>.zh-CN.md
+# sibling carrying the Chinese `title`, `description`, `type`, `requirements`
+# and body (other fields are inherited from the default file).
 _hidden: true
 
 # title [Required]: Listing title shown on the positions page
-title: Open Positions
+title: "Example: Join AIM Robotics"
 
-# description [Optional]: Short description
-description: Join our team - open positions for students and researchers
+# description [Optional but used]: Short summary shown on the card and used as
+# the meta description. REQUIRED in the zh-CN variant too — descriptions are
+# not inherited across locale variants.
+description: One or two sentences describing the route into the team.
 
-# type [Optional]: Audience / category for this position listing
-type: Everyone
+# type [Optional]: Audience / category badge on the card and the detail page
+type: "Rookie programme"
 
-# year [Optional]: Year this listing applies to
-year: 2024
+# year [Optional]: Not rendered by the site
+# year: 2026
 
-# requirements [Optional]: Bullet list of requirements shown to applicants
+# requirements [Optional]: Bullet list shown under "What you need"
 requirements:
-  - Describe the qualifications you expect from candidates here.
-  - Add as many requirement bullets as you need.
+  - "Example requirement"
 
-# email [Optional]: Contact email for applications
-email: contact@your-lab.edu
+# email [Optional]: Contact address; renders the "Write to …" mailto button.
+# Use the team's public address only (never a personal or recruitment-only
+# contact that the team has not published).
+email: admin@uonaim.tech
 ---
 
-## Categories
-
-Customize this section to describe the kinds of opportunities your lab offers. Examples:
-
-- **Student Projects**
-
-  Final-year or capstone projects available for motivated undergraduate students.
-
-- **Research Assistantships**
-
-  Paid or volunteer research assistant roles on ongoing projects.
-
-- **Graduate / PhD Positions**
-
-  Openings for prospective graduate students. Describe how to apply and what to include (CV, transcript, research statement).
+Body: how the route works, links to the public course hub and curriculum
+repositories, the courseworks, the final-assessment formats, and how to
+contact the team. Never include access codes, internal addresses, chat-group
+QR codes or registration portal links.

@@ -1,19 +1,39 @@
 /* ============================================
    Design Tokens — CSS Custom Properties
-   These are optional overrides on top of the
-   preset selected in nuxt.config.ts.
+   Non-colour tokens for the AIM Robotics theme.
+   Colour tokens (the light `:root` mapping and the dark
+   `html[data-color-mode='dark']` mapping) live in _theme.css, which is
+   imported after this file and wins over the layer's defaults.
    ============================================ */
 
-:root {
-  /*
-   * Theme colors come from markuxt's preset + mode system.
-   * Only add color overrides here if you intentionally want to replace
-   * the preset across both light and dark modes.
-   */
+/* --------------------------------------------
+   Display face — Archivo Black (latin + latin-ext, self-hosted, SIL OFL 1.1).
+   CJK glyphs fall through to the system Noto Sans SC / PingFang SC stack.
+   The single-weight face is declared for 100–900 so a 900 request from the
+   display stack never synthesises a faux bold on the Latin glyphs.
+   -------------------------------------------- */
+@font-face {
+  font-family: 'Archivo Black';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/archivo-black-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Archivo Black';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/archivo-black-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
+:root {
   /* Typography */
-  --font-display: 'Fraunces', serif;
-  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'Archivo Black', 'Arial Black', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 
   /* Spacing */
   --spacing-xs: 0.25rem;
@@ -25,24 +45,26 @@
   --spacing-3xl: 4rem;
   --spacing-4xl: 6rem;
 
-  /* Border Radius */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
-  --radius-2xl: 1.5rem;
-  --radius-full: 9999px;
+  /* Border Radius — the brand has no rounded corners */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-full: 0;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+  /* Shadows — hard offsets, never soft blurs */
+  --shadow-sm: 2px 2px 0 var(--aim-grid);
+  --shadow-md: 3px 3px 0 var(--aim-grid);
+  --shadow-lg: 4px 4px 0 var(--aim-shadow-ink);
+  --shadow-xl: 6px 6px 0 var(--aim-shadow-ink);
 
-  /* Transitions */
+  /* Motion */
   --transition-fast: 150ms ease;
   --transition-base: 250ms ease;
   --transition-slow: 350ms ease;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
   /* Layout */
   --header-height: 80px;
@@ -53,4 +75,8 @@
   --breakpoint-sm: 480px;
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;
+
+  /* AIM chrome */
+  --aim-guide: 24px;   /* blueprint margin-guide inset */
+  --aim-stroke: 2px;   /* outlined-word stroke */
 }

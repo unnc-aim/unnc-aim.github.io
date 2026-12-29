@@ -4,8 +4,14 @@ import { resolve } from 'path'
 // Set before markuxt's nuxt.config is evaluated
 process.env.MARKUXT_ROOT_DIR = process.env.MARKUXT_ROOT_DIR || 'src/'
 
+// Deploy base, normalised to a trailing slash ('/' for both production hosts,
+// '/<repo>/' for a project site); see .github/workflows.
+const DEPLOY_BASE = (process.env.NUXT_PUBLIC_BASE_URL || '/').replace(/\/?$/, '/')
+
 export default defineNuxtConfig({
-    // Keep the app source at the repo root so template-level layouts override markuxt's defaults.
+    // Keep the app source at the repo root so site-level pages/components
+    // (pages/, components/, composables/) override markuxt's defaults and stay
+    // out of src/, which is the Nuxt Content root.
     srcDir: '.',
 
     extends: ['@markuxt/markuxt'],
@@ -13,19 +19,26 @@ export default defineNuxtConfig({
     // Load styles — edit styles/main.css or individual partials to customize
     css: ['~~/styles/main.css'],
 
-    // Register global icon components (outside src/ to avoid Content scanning)
-    plugins: ['~~/plugins/icons.ts'],
-
     // i18n — locales are auto-detected and registered by the markuxt layer
     // (from src/i18n/*.json); the consumer only needs defaultLocale here.
     i18n: {
         defaultLocale: 'en',
     },
 
-    // Site-specific head — TODO: replace /images/logo.png with your own
     app: {
         head: {
-            link: [{ rel: 'icon', type: 'image/png', href: '/images/logo.png' }],
+            // Preload the self-hosted display face (styles/_tokens.css declares
+            // it with font-display: swap) so the hero words never flash a
+            // fallback. href follows the deploy base (see .github/workflows).
+            link: [
+                {
+                    rel: 'preload',
+                    as: 'font',
+                    type: 'font/woff2',
+                    crossorigin: '',
+                    href: `${DEPLOY_BASE}fonts/archivo-black-latin.woff2`,
+                },
+            ],
         },
     },
 
@@ -41,65 +54,74 @@ export default defineNuxtConfig({
                 base: resolve(process.cwd(), 'src'),
             },
         },
+        // Merged with the layer's list (binary assets). The font licence under
+        // src/public/fonts/ is not content — keep it out of the content cache
+        // (and silence Nuxt Content's ".txt files are not supported" warning).
+        ignores: ['\\.txt$'],
     },
 
-    // Runtime app config (markuxt theme options) — customize everything below for your site.
+    // Server-render 404.html at build time instead of writing an empty SPA shell:
+    // GitHub Pages (and EdgeOne Pages) serve it for every unknown URL, so
+    // visitors without JavaScript get the real error page, and the Vue plugins
+    // (plugins/head-cleanup.ts among them) run for it like for any other page.
+    experimental: {
+        prerenderErrorPages: true,
+    },
+
+    nitro: {
+        prerender: {
+            // Publications are not part of this site: never emit /publications/**
+            // (a string entry is a prefix match in nitropack's ignore patterns).
+            ignore: ['/publications'],
+        },
+    },
+
+    // Runtime app config (markuxt options).
     // Field contract: see node_modules/@markuxt/markuxt/app.config.d.ts
     appConfig: {
         markuxt: {
-            // TODO: replace with your institution/lab logo (place under src/public/images/)
+            // The white wordmark: the header is an ink bar in both colour modes.
+            // Favicon: the layer already emits a single <link rel="icon"> pointing
+            // at /images/logo.png (the GitHub organisation avatar) — do not add
+            // a second one here.
             logo: {
-                src: '/images/logo.png',
+                src: '/images/aim-logo-white-800.png',
             },
+            // Header links and footer quick links. Publications are not part of
+            // this site, so they are omitted (the route is excluded from prerender
+            // above as well).
             navigation: [
                 { to: '/', labelKey: 'nav.home' },
                 { to: '/members', labelKey: 'nav.members' },
-                { to: '/publications', labelKey: 'nav.publications' },
                 { to: '/projects', labelKey: 'nav.projects' },
-                { to: '/positions', labelKey: 'nav.positions' },
                 { to: '/news', labelKey: 'nav.news' },
+                { to: '/positions', labelKey: 'nav.positions' },
             ],
-            // TODO: replace with your lab's contact email and institution URL
             contact: {
-                email: 'contact@your-lab.edu',
-                externalUrl: 'https://your-university.edu',
-                externalLabelKey: 'footer.universityLink',
+                email: 'admin@uonaim.tech',
+                externalUrl: 'https://github.com/unnc-aim',
+                externalLabelKey: 'footer.githubLink',
             },
-            // TODO: replace carousel images with your own (place under src/public/images/)
-            carousel: {
-                fallbackImage: '/images/logo.png',
-                images: [
-                    {
-                        src: '/images/logo.png',
-                        alt: 'Lab logo',
-                        caption: 'Your Lab at Your University',
-                    },
-                    {
-                        src: '/images/logo.png',
-                        alt: 'Team photo',
-                        caption: 'Meet our team!',
-                    },
-                ],
-            },
-            // Homepage research-area cards.
-            // Icons are registered in ./plugins/icons.ts; labels live in src/i18n/*.json.
-            researchAreas: [
-                { icon: 'IconSearch', titleKey: 'research.area1', descKey: 'research.area1Desc' },
-                { icon: 'IconRobot', titleKey: 'research.area2', descKey: 'research.area2Desc' },
-                { icon: 'IconNeural', titleKey: 'research.area3', descKey: 'research.area3Desc' },
-                { icon: 'IconAssemblyLine', titleKey: 'research.area4', descKey: 'research.area4Desc' },
-            ],
-
+            // No `carousel` and no `researchAreas`: the layer Hero and its
+            // research-area cards are not used by this site's design.
+            //
             // Member categories shown on the Members page. `key` matches the
             // `category:` field in each member's markdown; `labelKey` is an
             // i18n key in src/i18n/*.json. Array order = display / filter /
-            // sort order. Customize freely — there are no built-in defaults.
+            // sort order. `groupByRole: true` splits a category into sections
+            // headed by each member's published `role:` (the four groups hold
+            // one dated role per member, so each section is one person).
+            // Categories follow the 2026–27 structure (Computing: Control,
+            // Navigation, Algorithm; Mechanic) plus the supervising faculty
+            // and the former captains on record.
             members: {
                 categories: [
-                    { key: 'staff', labelKey: 'members.staff' },
-                    { key: 'research-students', labelKey: 'members.researchStudents' },
-                    { key: 'research-assistants', labelKey: 'members.researchAssistants' },
-                    { key: 'alumni', labelKey: 'members.alumni' },
+                    { key: 'faculty', labelKey: 'members.faculty' },
+                    { key: 'control', labelKey: 'members.control', groupByRole: true },
+                    { key: 'navigation', labelKey: 'members.navigation', groupByRole: true },
+                    { key: 'algorithm', labelKey: 'members.algorithm', groupByRole: true },
+                    { key: 'mechanic', labelKey: 'members.mechanic', groupByRole: true },
+                    { key: 'captains', labelKey: 'members.captains', groupByRole: true },
                 ],
             },
         },
