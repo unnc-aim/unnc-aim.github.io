@@ -17,7 +17,7 @@ creditUrl: https://github.com/CompPsyUnion/cpu-style-marp-template
 
 - The team's Marp slide theme: a pure monochrome Swiss-poster style with dashed guides, black tag blocks and outlined display words, matched to the AIM wordmark (ink `#111111`, white, gray `#8c8c8c`).
 - Layout classes `lead`, `agenda`, `roster`, `side`, `ink`, `activities` and `todo`.
-- Ships the white and black wordmark assets that this website also uses.
+- Ships the team's white and black wordmark assets.
 
 ## Status
 

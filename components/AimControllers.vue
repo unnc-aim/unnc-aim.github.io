@@ -11,7 +11,7 @@
       <div class="aim-cards">
         <AimRepoCard
           v-for="(card, i) in cards"
-          :key="card.to"
+          :key="card._path"
           :project="card"
           class="aim-reveal aim-hover"
           :style="{ '--i': i % 3 }"

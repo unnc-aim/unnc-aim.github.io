@@ -54,7 +54,7 @@
       </div>
 
       <div class="aim-hero__sig">
-        <AimWordmark :width="200" surface="brand" decorative />
+        <AimBadge :size="72" decorative />
         <span class="aim-hero__index">01 / 09</span>
       </div>
     </div>
@@ -133,7 +133,7 @@ onBeforeUnmount(() => {
 /*
   Scrim: triangles fade out towards the text column so the lead and the
   buttons always sit on the brand surface, and a radial "clean zone" keeps the
-  wordmark signature legible (mode-aware through tokens). The mega words sit
+  badge signature legible (mode-aware through tokens). The mega words sit
   beyond the scrim on purpose — they blend with the facets (see _theme.css).
 */
 .aim-hero__scrim {
@@ -280,7 +280,7 @@ onBeforeUnmount(() => {
     padding-bottom: var(--spacing-lg);
   }
 
-  /* The header already shows the wordmark on phones, and the tag block
+  /* The header already shows the badge on phones, and the tag block
      spans the full width — no room for the signature and its index. */
   .aim-hero__sig {
     display: none;

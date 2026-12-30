@@ -259,10 +259,13 @@ ol > li::before {
    4. Layer components — restyle (no overrides)
    -------------------------------------------- */
 
-/* ---- header: ink bar in both modes (white wordmark, white links) ---- */
+/* ---- header: ink bar in both modes (badge on its white plate, white links) ---- */
 .header .header__logo .header__logo-img {
-  width: 72px;
-  height: 32px;
+  box-sizing: content-box;
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+  background: #ffffff;
 }
 
 .header .header__logo .header__logo-text {
@@ -355,8 +358,9 @@ header.header.header--scrolled {
 
 @media (max-width: 640px) {
   .header .header__logo .header__logo-img {
-    width: 54px;
-    height: 24px;
+    width: 32px;
+    height: 32px;
+    padding: 3px;
   }
 }
 
@@ -1196,65 +1200,18 @@ html:lang(zh-CN) .aim-mono {
   }
 }
 
-/* mode-aware wordmark: the variant is chosen by CSS only (no JS, no hydration risk) */
-.aim-wordmark {
+/* badge: the official black square on a white plate (invisible on white
+   surfaces, a white tile on the ink ones) — one file, no mode switching */
+.aim-badge {
   display: inline-block;
+  box-sizing: content-box;
+  background: #ffffff;
 }
 
-.aim-wordmark img {
+.aim-badge img {
   display: block;
   width: 100%;
   height: auto;
-}
-
-/* page surface (paper): black wordmark on white paper in light, white wordmark on black canvas in dark */
-.aim-wordmark[data-surface="page"] .aim-wordmark__img--light,
-.aim-wordmark:not([data-surface]) .aim-wordmark__img--light {
-  display: none;
-}
-
-.aim-wordmark[data-surface="page"] .aim-wordmark__img--dark,
-.aim-wordmark:not([data-surface]) .aim-wordmark__img--dark {
-  display: block;
-}
-
-html[data-color-mode="dark"]
-  .aim-wordmark[data-surface="page"]
-  .aim-wordmark__img--light,
-html[data-color-mode="dark"]
-  .aim-wordmark:not([data-surface])
-  .aim-wordmark__img--light {
-  display: block;
-}
-
-html[data-color-mode="dark"]
-  .aim-wordmark[data-surface="page"]
-  .aim-wordmark__img--dark,
-html[data-color-mode="dark"]
-  .aim-wordmark:not([data-surface])
-  .aim-wordmark__img--dark {
-  display: none;
-}
-
-/* brand surface (hero, footer — ink in light, white in dark): the reverse */
-.aim-wordmark[data-surface="brand"] .aim-wordmark__img--light {
-  display: block;
-}
-
-.aim-wordmark[data-surface="brand"] .aim-wordmark__img--dark {
-  display: none;
-}
-
-html[data-color-mode="dark"]
-  .aim-wordmark[data-surface="brand"]
-  .aim-wordmark__img--light {
-  display: none;
-}
-
-html[data-color-mode="dark"]
-  .aim-wordmark[data-surface="brand"]
-  .aim-wordmark__img--dark {
-  display: block;
 }
 
 /* --------------------------------------------

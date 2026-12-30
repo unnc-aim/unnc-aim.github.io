@@ -1,7 +1,7 @@
 <template>
   <!--
     Override of the layer footer: same class names and quick-links logic, plus
-    the wordmark, the affiliation, GitHub and a "Sources & credits" block the
+    the badge, the affiliation, GitHub and a "Sources & credits" block the
     layer has no slot for. Monochrome; a brand surface (ink in light mode,
     white in dark mode) driven entirely by tokens.
   -->
@@ -9,7 +9,7 @@
     <div class="container footer__inner">
       <!-- Brand -->
       <div class="footer__brand">
-        <AimWordmark :width="160" surface="brand" decorative />
+        <AimBadge :size="56" decorative />
         <span class="footer__logo-text">{{ t("footer.brand") }}</span>
         <span class="footer__logo-sub">{{ t("footer.university") }}</span>
         <p class="footer__tagline">{{ t("footer.tagline") }}</p>
@@ -122,6 +122,7 @@ const creditLinks = computed(() => [
     href: `${ROBOMASTER}/${n}`,
     label: t("footer.srcRobomaster", { n }),
   })),
+  { href: t("aim.honours.r5.url"), label: t("footer.srcRobocon") },
   { href: t("aim.honours.r1.url"), label: t("aim.honours.r1.source") },
   {
     href: "https://github.com/BehaviorTree/BehaviorTree.CPP",

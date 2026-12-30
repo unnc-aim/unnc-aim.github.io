@@ -49,8 +49,29 @@ export const AIM_HONOURS: AimHonourRow[] = [
     result: "aim.honours.r5.result",
     source: "aim.honours.r5.source",
     url: "aim.honours.r5.url",
-    latest: true,
   },
+  {
+    season: "2026",
+    event: "aim.honours.r6.event",
+    result: "aim.honours.r6.result",
+    source: "aim.honours.r6.source",
+    url: "aim.honours.r6.url",
+  },
+  {
+    season: "2026",
+    event: "aim.honours.r7.event",
+    result: "aim.honours.r7.result",
+    source: "aim.honours.r7.source",
+    url: "aim.honours.r7.url",
+  },
+  // {
+  //   season: "2026",
+  //   event: "aim.honours.r8.event",
+  //   result: "aim.honours.r8.result",
+  //   source: "aim.honours.r8.source",
+  //   url: "aim.honours.r8.url",
+  //   latest: true,
+  // },
 ];
 
 export interface AimGroup {

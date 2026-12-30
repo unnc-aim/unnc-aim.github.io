@@ -43,9 +43,9 @@ export default defineNuxtConfig({
         },
         // Site icons: the official square badge (team brand assets). Declaring
         // our own `rel="icon"` makes the layer drop its default one; the PNG
-        // renders (sharp, from the faceted master) cover browsers and home
-        // screens that want a bitmap. Root-relative hrefs are base-prefixed at
-        // render time by plugins/head-cleanup.ts.
+        // renders (sharp, from the same SVG) cover browsers and home screens
+        // that want a bitmap. Root-relative hrefs are base-prefixed at render
+        // time by plugins/head-cleanup.ts.
         {
           rel: "icon",
           type: "image/svg+xml",
@@ -100,10 +100,11 @@ export default defineNuxtConfig({
   // Field contract: see node_modules/@markuxt/markuxt/app.config.d.ts
   appConfig: {
     markuxt: {
-      // The white wordmark: the header is an ink bar in both colour modes.
+      // The badge in the header: an ink bar in both colour modes, so
+      // styles/_theme.css puts the black square on a white plate.
       // (Site icons are declared in app.head.link above.)
       logo: {
-        src: "/images/aim-logo-white-800.png",
+        src: "/images/aim-logo.svg",
       },
       // Header links and footer quick links. Publications are not part of
       // this site, so they are omitted (the route is excluded from prerender

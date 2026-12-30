@@ -8,7 +8,7 @@ credit: "CompPsyUnion/cpu-style-marp-template 的黑白版 Fork，由 CPU 黄改
 
 - 战队 Marp 幻灯片主题：纯黑白瑞士海报风格，带虚线参考线、黑色标签块与描边大字，与 AIM 标识（墨色 `#111111`、白色、灰色 `#8c8c8c`）相配。
 - 版式类 `lead`、`agenda`、`roster`、`side`、`ink`、`activities` 与 `todo`。
-- 附带白色与黑色两版标识文件，本站也在使用。
+- 附带战队的白色与黑色两版标识文件。
 
 ## 状态
 

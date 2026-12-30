@@ -18,7 +18,7 @@ src/                          # Nuxt Content root (Markdown + i18n only — no c
 ├── projects/                 # The public open-source catalogue (one file per repository, or per family)
 ├── positions/                # How to join (one entry)
 └── public/
-    ├── images/               # Wordmarks, photographs, favicon, og:image
+    ├── images/               # Badge, photographs, favicon, og:image
     └── fonts/                # Self-hosted Archivo Black (+ OFL.txt)
 
 pages/ components/ composables/ plugins/ styles/   # Site code (repo root, never under src/)
@@ -80,7 +80,7 @@ _hidden: true
 
 - Site images live in `src/public/images/` and are referenced as `/images/<file>` through `withBase()` in components.
 - Photographs: ≤ 1600 px wide and ≤ 300 KB, JPEG; each use carries the credit "Photo: University of Nottingham Ningbo China".
-- Never recolour, filter or crop the wordmark files; keep the 2.27 : 1 ratio.
+- Never recolour, filter or crop the badge (`aim-logo.svg`); keep it square and render the PNG icons from it.
 - Co-located assets (`assets/` next to a Markdown file) are supported by the layer but not used by this site.
 
 ## Internationalization (i18n)
