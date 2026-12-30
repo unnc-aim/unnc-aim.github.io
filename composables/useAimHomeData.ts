@@ -55,7 +55,7 @@ export const AIM_HONOURS: AimHonourRow[] = [
 
 export interface AimGroup {
   /** Member-category key (same label key as the Members page). */
-  key: "control" | "navigation" | "algorithm" | "mechanic";
+  key: "control" | "navigation" | "algorithm" | "mechanic" | "operations";
   label: string;
   /** The group's name in the other language (the tag block is bilingual). */
   nameAlt: string;
@@ -101,6 +101,15 @@ export const AIM_GROUPS: AimGroup[] = [
     output: "aim.groups.mechanic.output",
     stack: "aim.groups.mechanic.stack",
     topics: "aim.groups.mechanic.topics",
+  },
+  {
+    key: "operations",
+    label: "members.operations",
+    nameAlt: "aim.groups.operations.nameAlt",
+    duty: "aim.groups.operations.duty",
+    output: "aim.groups.operations.output",
+    stack: "aim.groups.operations.stack",
+    topics: "aim.groups.operations.topics",
   },
 ];
 

@@ -8,15 +8,14 @@
  *    is the self-hosted Archivo Black, body and mono are system stacks), while a
  *    blocking stylesheet on fonts.googleapis.com stalls first paint for visitors
  *    on networks where Google is unreachable.
- * 2. Re-prefix the layer's hard-coded, root-absolute favicon with
- *    `app.baseURL` when the site is built for a sub-path. Under the production
- *    base `/` this is a no-op, and the document keeps exactly one
- *    <link rel="icon">.
+ * 2. Re-prefix the site's root-absolute icon links (favicon, apple-touch-icon;
+ *    declared in nuxt.config.ts app.head) with `app.baseURL` when the site is
+ *    built for a sub-path. Under the production base `/` this is a no-op.
  *
- * Both run on the server (so the static HTML is right) and on the client (so
- * hydration does not add the link back). unhead renders `ctx.tags` after this
- * hook, so editing the array in place is enough. If this plugin ever
- * misbehaves, delete it — the Google Fonts link simply returns.
+ * The font-link strip runs on the server (so the static HTML is right) and on
+ * the client (so hydration does not add the link back). unhead renders
+ * `ctx.tags` after this hook, so editing the array in place is enough. If this
+ * plugin ever misbehaves, delete it — the Google Fonts link simply returns.
  */
 interface ResolvedHeadTag {
   tag: string;
@@ -46,7 +45,12 @@ export default defineNuxtPlugin(() => {
         continue;
       }
 
-      if (tag.props.rel === "icon" && base !== "/" && href.startsWith("/")) {
+      // `rel` is a token list ("icon", "shortcut icon", "apple-touch-icon").
+      const rel = String(tag.props.rel ?? "").split(/\s+/);
+      const isIcon = rel.some(
+        (token) => token === "icon" || token === "apple-touch-icon",
+      );
+      if (isIcon && base !== "/" && href.startsWith("/")) {
         tag.props.href = `${base.replace(/\/?$/, "/")}${href.slice(1)}`;
       }
     }

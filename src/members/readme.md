@@ -45,9 +45,10 @@ title: Example role (as reported by Source, Month Year)
 #   - navigation: Navigation group (导航组)
 #   - algorithm : Algorithm group (算法组)
 #   - mechanic  : Mechanic group (机械组)
+#   - operations: Operations group (运营组) — everything around the robot
 #   - captains  : former team captains, as reported (dated)
-# The four groups follow the team's 2026–27 structure (see the rookie-course
-# README). Every category except `faculty` is `groupByRole: true`: each
+# The four technical groups follow the team's 2026–27 structure (see the
+# rookie-course README); Operations runs alongside them. Every category except `faculty` is `groupByRole: true`: each
 # member carries their own dated `role`, so a category page shows one
 # role-headed section per person (a horizontal card under a mono heading).
 # Only write a profile for someone with PUBLIC evidence: a UNNC News report,

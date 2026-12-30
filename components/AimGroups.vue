@@ -113,7 +113,8 @@ const topics = (group: AimGroup) =>
 /* Blueprint grid: dashed rules only, no card backgrounds. */
 .aim-groups {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Five groups: three cells on the first row, two wider ones below. */
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   border-top: 2px dashed var(--aim-grid);
   border-left: 2px dashed var(--aim-grid);
 }
@@ -264,9 +265,26 @@ const topics = (group: AimGroup) =>
   margin-top: var(--spacing-2xl);
 }
 
+.aim-groups > .aim-cell:nth-child(-n + 3) {
+  grid-column: span 2;
+}
+
+.aim-groups > .aim-cell:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
 @media (max-width: 1023px) {
   .aim-groups {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* The fifth cell would otherwise sit alone in the left column. */
+  .aim-groups > .aim-cell:nth-child(n + 4) {
+    grid-column: auto;
+  }
+
+  .aim-groups > .aim-cell:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 

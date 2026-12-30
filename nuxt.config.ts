@@ -41,6 +41,23 @@ export default defineNuxtConfig({
           crossorigin: "",
           href: `${DEPLOY_BASE}fonts/archivo-black-latin.woff2`,
         },
+        // Site icons: the official square badge (team brand assets). Declaring
+        // our own `rel="icon"` makes the layer drop its default one; the PNG
+        // renders (sharp, from the faceted master) cover browsers and home
+        // screens that want a bitmap. Root-relative hrefs are base-prefixed at
+        // render time by plugins/head-cleanup.ts.
+        {
+          rel: "icon",
+          type: "image/svg+xml",
+          href: "/images/aim-logo.svg",
+        },
+        {
+          rel: "icon",
+          type: "image/png",
+          sizes: "512x512",
+          href: "/images/favicon.png",
+        },
+        { rel: "apple-touch-icon", href: "/images/apple-touch-icon.png" },
       ],
     },
   },
@@ -84,9 +101,7 @@ export default defineNuxtConfig({
   appConfig: {
     markuxt: {
       // The white wordmark: the header is an ink bar in both colour modes.
-      // Favicon: the layer already emits a single <link rel="icon"> pointing
-      // at /images/logo.png (the GitHub organisation avatar) — do not add
-      // a second one here.
+      // (Site icons are declared in app.head.link above.)
       logo: {
         src: "/images/aim-logo-white-800.png",
       },
@@ -132,6 +147,11 @@ export default defineNuxtConfig({
             groupByRole: true,
           },
           { key: "mechanic", labelKey: "members.mechanic", groupByRole: true },
+          {
+            key: "operations",
+            labelKey: "members.operations",
+            groupByRole: true,
+          },
           { key: "captains", labelKey: "members.captains", groupByRole: true },
         ],
       },
