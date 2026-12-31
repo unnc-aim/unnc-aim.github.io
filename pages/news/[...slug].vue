@@ -289,25 +289,6 @@ useHead({
   margin: 0 auto;
 }
 
-.not-found__icon {
-  width: 80px;
-  height: 80px;
-  margin: 0 auto var(--spacing-xl);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-size: 3rem;
-  font-weight: 800;
-  color: var(--color-accent);
-  background: linear-gradient(
-    135deg,
-    var(--color-accent) 0%,
-    var(--color-secondary) 100%
-  );
-  border-radius: var(--radius-xl);
-}
-
 .not-found h1 {
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 2.5rem);

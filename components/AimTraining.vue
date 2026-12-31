@@ -3,10 +3,8 @@
     <div class="container">
       <AimSectionHeader
         class="aim-training__head"
-        :overline="t('aim.training.overline')"
         :title="t('aim.training.title')"
         :intro="t('aim.training.intro')"
-        index="07 / 09"
         align="split"
       >
         <template #aside>
@@ -25,38 +23,36 @@
       <!-- Dashed spine: five ink squares on a dashed rule that draws in on reveal -->
       <div class="aim-reveal aim-pipe">
         <div class="aim-pipe__tags" aria-hidden="true">
-          <span class="aim-tag aim-pipe__tag">{{
-            t("aim.training.core")
-          }}</span>
-          <span class="aim-tag aim-pipe__tag aim-pipe__tag--last">{{
+          <span class="aim-pipe__tag">{{ t("aim.training.core") }}</span>
+          <span class="aim-pipe__tag aim-pipe__tag--last">{{
             t("aim.training.tracks")
           }}</span>
         </div>
         <div class="aim-pipe__track">
           <div class="aim-rule aim-pipe__line" aria-hidden="true" />
-          <div v-for="(node, i) in nodes" :key="node.label" class="aim-node">
+          <div v-for="node in nodes" :key="node.label" class="aim-node">
             <span class="aim-node__dot" aria-hidden="true" />
-            <span class="aim-node__index" aria-hidden="true">0{{ i + 1 }}</span>
             <span class="aim-node__label">{{ t(node.label) }}</span>
             <p v-if="node.desc" class="aim-node__desc">{{ t(node.desc) }}</p>
           </div>
         </div>
       </div>
 
-      <div class="aim-blocks">
+      <!-- Label | text rows: courseworks, finals, environment. -->
+      <dl class="aim-blocks">
         <div class="aim-block aim-reveal" style="--i: 0">
-          <span class="aim-tag">{{ t("aim.training.courseworks") }}</span>
-          <p>{{ t("aim.training.courseworksText") }}</p>
+          <dt>{{ t("aim.training.courseworks") }}</dt>
+          <dd>{{ t("aim.training.courseworksText") }}</dd>
         </div>
         <div class="aim-block aim-reveal" style="--i: 1">
-          <span class="aim-tag">{{ t("aim.training.finals") }}</span>
-          <p>{{ t("aim.training.finalsText") }}</p>
+          <dt>{{ t("aim.training.finals") }}</dt>
+          <dd>{{ t("aim.training.finalsText") }}</dd>
         </div>
         <div class="aim-block aim-reveal" style="--i: 2">
-          <span class="aim-tag">{{ t("aim.training.env") }}</span>
-          <p>{{ t("aim.training.envText") }}</p>
+          <dt>{{ t("aim.training.env") }}</dt>
+          <dd>{{ t("aim.training.envText") }}</dd>
         </div>
-      </div>
+      </dl>
 
       <div class="aim-reveal aim-training__foot">
         <a
@@ -65,8 +61,8 @@
           rel="noopener"
           class="aim-btn aim-btn--outline"
         >
+          <AimIconGithub :size="16" />
           {{ t("aim.training.cta") }}
-          <span aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
@@ -99,7 +95,8 @@ const { withBase } = useAimBase();
 }
 
 .aim-pipe__tags {
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+  font: 600 0.875rem/1.5 var(--font-body);
 }
 
 .aim-pipe__tag {
@@ -139,12 +136,6 @@ const { withBase } = useAimBase();
   background: var(--color-primary);
 }
 
-.aim-node__index {
-  font: 500 0.75rem/1 var(--font-mono);
-  letter-spacing: 0.08em;
-  color: var(--color-text-muted);
-}
-
 .aim-node__label {
   font-family: var(--font-display);
   font-size: 1.25rem;
@@ -161,35 +152,30 @@ const { withBase } = useAimBase();
 }
 
 .aim-blocks {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--spacing-lg);
-  margin-bottom: var(--spacing-2xl);
+  margin: 0 0 var(--spacing-2xl);
+  border-top: 1px solid var(--color-primary);
 }
 
 .aim-block {
   display: grid;
-  gap: var(--spacing-md);
-  align-content: start;
-  padding: var(--spacing-lg);
-  border: 1px solid var(--color-primary);
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: var(--spacing-lg);
+  padding: var(--spacing-md) 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
-.aim-block .aim-tag {
-  justify-self: start;
+.aim-block dt {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-primary);
 }
 
-.aim-block p {
+.aim-block dd {
   margin: 0;
   font-size: 0.9375rem;
   line-height: 1.6;
-  color: var(--color-text-muted);
-}
-
-@media (max-width: 1023px) {
-  .aim-blocks {
-    grid-template-columns: 1fr;
-  }
+  color: var(--color-text);
 }
 
 @media (max-width: 768px) {
@@ -245,6 +231,11 @@ const { withBase } = useAimBase();
 
   .aim-pipe__track .aim-node__desc {
     flex-basis: 100%;
+  }
+
+  .aim-block {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xs);
   }
 }
 </style>

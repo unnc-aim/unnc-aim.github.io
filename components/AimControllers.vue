@@ -2,19 +2,17 @@
   <section id="controllers" class="aim-sec aim-reveal aim-reveal--bare">
     <div class="container">
       <AimSectionHeader
-        :overline="t('aim.controllers.overline')"
         :title="t('aim.controllers.title')"
         :intro="t('aim.controllers.intro')"
-        index="05 / 09"
       />
 
-      <div class="aim-cards">
+      <div class="aim-list">
         <AimRepoCard
           v-for="(card, i) in cards"
           :key="card._path"
           :project="card"
           class="aim-reveal aim-hover"
-          :style="{ '--i': i % 3 }"
+          :style="{ '--i': i % 6 }"
         />
       </div>
 
@@ -25,7 +23,6 @@
           class="aim-btn aim-btn--outline"
         >
           {{ t("aim.controllers.cta") }}
-          <span aria-hidden="true">→</span>
         </NuxtLink>
       </div>
     </div>

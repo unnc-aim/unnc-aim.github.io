@@ -15,10 +15,8 @@
     >
       <div class="container">
         <AimSectionHeader
-          :overline="t('news.overline')"
           :title="t('home.latestNews')"
           :intro="t('home.newsDescription')"
-          index="08 / 09"
         />
         <div class="aim-news">
           <div
@@ -110,33 +108,60 @@ useHead(() => ({
 </script>
 
 <style scoped>
+/* News as a ledger: date | title and excerpt, hairline rows instead of cards. */
 .aim-news {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--spacing-lg);
+  border-top: 1px solid var(--color-primary);
 }
 
 .aim-news > * {
-  display: flex;
+  display: block;
+  border-bottom: 1px solid var(--color-border);
 }
 
-.aim-news :deep(.news-card) {
-  flex: 1;
+.aim-news :deep(article.news-card.news-card) {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  column-gap: var(--spacing-lg);
+  row-gap: var(--spacing-xs);
+  padding: var(--spacing-md) 0;
+  background: transparent;
+  border: 0;
+}
+
+.aim-news :deep(article.news-card.news-card:hover) {
+  border: 0;
+  box-shadow: none;
+  background: var(--color-bg-alt);
+}
+
+.aim-news :deep(.news-card__date) {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+}
+
+.aim-news :deep(.news-card__link),
+.aim-news :deep(.news-card__excerpt),
+.aim-news :deep(.news-card__tags) {
+  grid-column: 2;
 }
 
 .aim-news__foot {
   margin-top: var(--spacing-2xl);
 }
 
-@media (max-width: 1023px) {
-  .aim-news {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 599px) {
-  .aim-news {
+  .aim-news :deep(article.news-card.news-card) {
     grid-template-columns: 1fr;
+  }
+
+  .aim-news :deep(.news-card__date) {
+    grid-row: auto;
+  }
+
+  .aim-news :deep(.news-card__link),
+  .aim-news :deep(.news-card__excerpt),
+  .aim-news :deep(.news-card__tags) {
+    grid-column: 1;
   }
 }
 </style>

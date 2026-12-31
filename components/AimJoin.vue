@@ -1,6 +1,5 @@
 <template>
   <section id="join" class="aim-sec aim-join aim-reveal aim-reveal--bare">
-    <div class="aim-join__mark" aria-hidden="true" />
     <div class="container aim-join__grid">
       <div class="aim-reveal aim-join__word">
         <span
@@ -18,18 +17,9 @@
             class="aim-btn aim-btn--solid"
             >{{ t("aim.join.cta") }}</NuxtLink
           >
-          <a href="mailto:admin@uonaim.tech" class="aim-btn aim-btn--outline">{{
+          <a href="mailto:admin@uonaim.tech" class="aim-join__link">{{
             t("aim.join.email")
           }}</a>
-          <a
-            href="https://github.com/unnc-aim"
-            target="_blank"
-            rel="noopener"
-            class="aim-btn aim-btn--outline"
-          >
-            <AimIconGithub :size="16" />
-            {{ t("aim.join.github") }}
-          </a>
         </div>
       </div>
     </div>
@@ -43,18 +33,6 @@ const { t } = useI18n();
 <style scoped>
 .aim-join {
   padding-block: var(--spacing-4xl);
-}
-
-/* Faint triangle watermark, bottom-right (the stripe colour on paper). */
-.aim-join__mark {
-  position: absolute;
-  right: -6vw;
-  bottom: -10vw;
-  width: clamp(220px, 34vw, 520px);
-  aspect-ratio: 1;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  background: var(--aim-stripe);
-  pointer-events: none;
 }
 
 .aim-join__grid {
@@ -78,8 +56,26 @@ const { t } = useI18n();
 .aim-join__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-sm);
+  align-items: center;
+  gap: var(--spacing-md);
   margin-top: var(--spacing-xs);
+}
+
+.aim-join__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target-size);
+  font: 600 0.8125rem/1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-underline-offset: 4px;
+}
+
+.aim-join__link:hover {
+  text-decoration-style: solid;
 }
 
 @media (min-width: 1024px) {

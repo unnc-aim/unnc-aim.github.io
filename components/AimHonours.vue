@@ -2,10 +2,8 @@
   <section id="honours" class="aim-sec aim-reveal aim-reveal--bare">
     <div class="container">
       <AimSectionHeader
-        :overline="t('aim.honours.overline')"
         :title="t('aim.honours.title')"
         :intro="t('aim.honours.intro')"
-        index="02 / 09"
       />
 
       <div class="aim-reveal aim-honours__table">
@@ -46,10 +44,9 @@
                 class="aim-table__source"
                 :data-label="t('aim.honours.source')"
               >
-                <!-- &nbsp; keeps the arrow glued to the last word when the link wraps -->
-                <a :href="t(row.url)" target="_blank" rel="noopener"
-                  >{{ t(row.source) }}&nbsp;<span aria-hidden="true">↗</span></a
-                >
+                <a :href="t(row.url)" target="_blank" rel="noopener">{{
+                  t(row.source)
+                }}</a>
               </td>
             </tr>
           </tbody>

@@ -5,23 +5,21 @@
   >
     <div class="container">
       <AimSectionHeader
-        :overline="t('aim.oss.overline')"
         :title="t('aim.oss.title')"
         :intro="t('aim.oss.intro')"
-        index="06 / 09"
       />
 
-      <div v-if="projects.length" class="aim-cards">
+      <div v-if="projects.length" class="aim-list">
         <AimRepoCard
           v-for="(project, i) in projects"
           :key="project._path"
           :project="project"
           class="aim-reveal aim-hover"
-          :style="{ '--i': i % 3 }"
+          :style="{ '--i': i % 6 }"
         />
       </div>
 
-      <div class="aim-reveal aim-cards__foot">
+      <div class="aim-reveal aim-list__foot">
         <NuxtLink to="/projects" class="aim-btn aim-btn--solid">{{
           t("aim.oss.viewAll")
         }}</NuxtLink>
@@ -47,7 +45,7 @@ const { t } = useI18n();
 </script>
 
 <style scoped>
-.aim-cards__foot {
+.aim-list__foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;

@@ -4,46 +4,17 @@
     class="aim-sec aim-sec--stripe aim-reveal aim-reveal--bare"
   >
     <div class="container">
-      <figure class="aim-photo aim-groups__photo aim-reveal">
-        <ProgressiveImage
-          :src="withBase('images/team-2024-fujian.jpg')"
-          :alt="t('aim.photo.team.alt')"
-          mode="fluid"
-          :bordered="false"
-        />
-        <figcaption>{{ t("aim.photo.team.caption") }}</figcaption>
-      </figure>
-
       <AimSectionHeader
-        :overline="t('aim.groups.overline')"
         :title="t('aim.groups.title')"
         :intro="t('aim.groups.intro')"
-        index="03 / 09"
       />
 
       <div class="aim-groups">
         <article
-          v-for="(group, i) in groups"
+          v-for="group in groups"
           :key="group.key"
           class="aim-cell aim-reveal aim-hover"
-          :style="{ '--i': i }"
         >
-          <svg
-            class="aim-cell__tri"
-            viewBox="0 0 100 100"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <polygon
-              points="50,14 86,86 14,86"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3"
-            />
-          </svg>
-          <span class="aim-cell__index" aria-hidden="true">{{
-            String(i + 1).padStart(2, "0")
-          }}</span>
           <NuxtLink :to="`/members/${group.key}`" class="aim-tag aim-cell__tag">
             {{ t(group.label)
             }}<span class="aim-cell__alt">{{ t(group.nameAlt) }}</span>
@@ -63,17 +34,11 @@
             </div>
             <div class="aim-cell__row">
               <dt>{{ t("aim.groups.topics") }}</dt>
-              <dd>
-                <ul class="aim-chips">
-                  <li v-for="topic in topics(group)" :key="topic">
-                    {{ topic }}
-                  </li>
-                </ul>
-              </dd>
+              <dd>{{ topics(group).join(" · ") }}</dd>
             </div>
           </dl>
           <NuxtLink :to="`/members/${group.key}`" class="aim-cell__cta">
-            {{ t("aim.groups.members") }} <span aria-hidden="true">→</span>
+            {{ t("aim.groups.members") }}
           </NuxtLink>
         </article>
       </div>
@@ -94,9 +59,8 @@ import type { AimGroup } from "~/composables/useAimHomeData";
 defineProps<{ groups: AimGroup[] }>();
 
 const { t } = useI18n();
-const { withBase } = useAimBase();
 
-/** "AIMEtherCat, STM32" / "AIMEtherCat、STM32" → chips (either separator). */
+/** "AIMEtherCat, STM32" / "AIMEtherCat、STM32" → list items (either separator). */
 const topics = (group: AimGroup) =>
   t(group.topics)
     .split(/[,，、]/)
@@ -105,11 +69,6 @@ const topics = (group: AimGroup) =>
 </script>
 
 <style scoped>
-.aim-groups__photo {
-  max-width: min(100%, calc(76vh * 1.5));
-  margin: 0 auto var(--spacing-3xl);
-}
-
 /* Blueprint grid: dashed rules only, no card backgrounds. */
 .aim-groups {
   display: grid;
@@ -123,7 +82,7 @@ const topics = (group: AimGroup) =>
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
+  gap: var(--spacing-lg);
   padding: var(--spacing-lg);
   border-right: 2px dashed var(--aim-grid);
   border-bottom: 2px dashed var(--aim-grid);
@@ -133,28 +92,6 @@ const topics = (group: AimGroup) =>
 .aim-cell.aim-cell:focus-within {
   background: var(--color-primary);
   color: var(--color-bg);
-}
-
-.aim-cell__tri {
-  position: absolute;
-  top: var(--spacing-md);
-  right: var(--spacing-md);
-  width: 28px;
-  height: 28px;
-  color: var(--aim-grid);
-  transition: color var(--transition-fast);
-}
-
-.aim-cell:hover .aim-cell__tri,
-.aim-cell:focus-within .aim-cell__tri {
-  color: currentColor;
-}
-
-.aim-cell__index {
-  font-family: var(--font-display);
-  font-size: 2.25rem;
-  line-height: 1;
-  color: var(--aim-gray);
 }
 
 .aim-cell__tag {
@@ -190,9 +127,8 @@ const topics = (group: AimGroup) =>
 }
 
 .aim-cell__row dt {
-  font: 500 0.6875rem/1.7 var(--font-mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  line-height: 1.7;
   color: var(--color-text-muted);
 }
 
@@ -204,31 +140,6 @@ const topics = (group: AimGroup) =>
 .aim-cell:focus-within .aim-cell__row dt {
   color: inherit;
   opacity: 0.8;
-}
-
-.aim-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-xs);
-  margin: 0;
-  padding: 0;
-}
-
-.aim-chips li {
-  position: static;
-  margin: 0;
-  padding: 2px 8px;
-  font: 500 0.75rem/1.5 var(--font-mono);
-  border: 1px solid var(--color-border);
-}
-
-.aim-chips li::before {
-  content: none !important;
-}
-
-.aim-cell:hover .aim-chips li,
-.aim-cell:focus-within .aim-chips li {
-  border-color: currentColor;
 }
 
 /* per-group link to the member listing; the flex column parks it at the bottom */

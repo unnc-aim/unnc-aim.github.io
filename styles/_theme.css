@@ -24,16 +24,12 @@
   --aim-stripe: #f2f2f2;
   --aim-paper: #ffffff;
   --aim-shadow-ink: #111111;
-  --aim-canvas-bg: #111111;
-  --aim-canvas-triangle-a: #ffffff;
-  --aim-canvas-triangle-b: #8c8c8c;
-  --aim-canvas-triangle-c: #444444;
 
   /* --color-* */
   --color-primary: #111111;
   --color-primary-light: #2b2b2b;
   --color-accent: #111111;
-  --color-accent-hover: #000000;
+  --color-accent-hover: #111111;
   --color-secondary: #444444;
   --color-secondary-light: #6b6b6b;
   --color-bg: #ffffff;
@@ -124,10 +120,6 @@ html[data-color-mode="dark"] {
   --aim-stripe: #161616;
   --aim-paper: #0a0a0a;
   --aim-shadow-ink: #8c8c8c;
-  --aim-canvas-bg: #ffffff;
-  --aim-canvas-triangle-a: #111111;
-  --aim-canvas-triangle-b: #8c8c8c;
-  --aim-canvas-triangle-c: #c4c4c4;
 
   --color-primary: #ffffff;
   --color-primary-light: #c4c4c4;
@@ -155,7 +147,7 @@ html[data-color-mode="dark"] {
   --surface-soft-strong: rgb(26 26 26 / 0.85);
   --surface-frosted: rgb(20 20 20 / 0.9);
   --surface-frosted-strong: rgb(24 24 24 / 0.96);
-  --surface-overlay: rgb(0 0 0 / 0.78);
+  --surface-overlay: rgb(10 10 10 / 0.78);
   --surface-media-overlay: rgb(255 255 255 / 0.85);
   --surface-code: #161616;
   --surface-code-header: #222222;
@@ -439,11 +431,7 @@ div.profile-header__image-inner:not(:has(.prog-img))::after {
 
 div.profile-header__image-inner:not(:has(.prog-img)) {
   aspect-ratio: 3 / 4;
-  background: linear-gradient(
-    135deg,
-    var(--surface-brand) 0%,
-    var(--surface-brand-strong) 100%
-  );
+  background: var(--surface-brand);
 }
 
 a.member-card__action.member-card__action,
@@ -819,33 +807,6 @@ div.publications-page.publications-page {
   background: var(--color-bg-alt);
 }
 
-.aim-sec::before {
-  content: "";
-  position: absolute;
-  inset: var(--spacing-lg) var(--aim-guide);
-  border-left: 2px dashed var(--aim-grid);
-  border-right: 2px dashed var(--aim-grid);
-  pointer-events: none;
-}
-
-.js .aim-sec.aim-reveal::before {
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 0.8s var(--ease-out);
-}
-
-.js .aim-sec.aim-reveal.is-in::before {
-  clip-path: inset(0);
-}
-
-.aim-sec__index {
-  position: absolute;
-  top: var(--spacing-md);
-  right: calc(var(--aim-guide) + 8px);
-  font: 500 0.75rem/1 var(--font-mono);
-  letter-spacing: 0.08em;
-  color: var(--color-text-muted);
-}
-
 .aim-tag {
   display: inline-block;
   padding: 4px 12px;
@@ -910,27 +871,12 @@ html:lang(zh-CN) .aim-mega {
 }
 
 .aim-mega--sec {
-  font-size: clamp(4rem, 15vw, 14rem);
+  font-size: clamp(3rem, 9vw, 8rem);
 }
 
 .aim-mega--outline {
   color: var(--color-primary);
   -webkit-text-stroke: var(--aim-stroke) var(--color-primary);
-}
-
-/*
-  Hero words are always drawn white and blended with `difference` against the
-  canvas: ink → white, a white facet → inverted to black, dark canvas → black.
-  One rule serves both colour modes without reading a token in JS.
-*/
-.aim-hero .aim-mega {
-  color: #ffffff;
-  -webkit-text-stroke-color: #ffffff;
-  mix-blend-mode: difference;
-}
-
-.aim-hero .aim-mega--solid {
-  -webkit-text-stroke: 0 #ffffff;
 }
 
 .aim-h2 {
@@ -1001,24 +947,10 @@ html:lang(zh-CN) .aim-mono {
   letter-spacing: 0.08em;
 }
 
-/* repository-card grid (AimRepoCard): three columns, the cards' hover and
-   reveal rules live in the card component */
-.aim-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--spacing-lg);
-}
-
-@media (max-width: 1023px) {
-  .aim-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 599px) {
-  .aim-cards {
-    grid-template-columns: 1fr;
-  }
+/* repository rows (AimRepoCard): one ledger, the rows' hover and reveal rules
+   live in the row component */
+.aim-list {
+  border-top: 1px solid var(--color-primary);
 }
 
 /* buttons (the home uses these; layer pages use .btn*) */
@@ -1282,123 +1214,15 @@ html:lang(zh-CN) .aim-mono {
 }
 
 /* --------------------------------------------
-   7. Hero load sequence — transitions gated by .js + a one-time .is-loaded class
-   -------------------------------------------- */
-.js .aim-hero .aim-field {
-  opacity: 0;
-  transition: opacity 0.6s ease-out;
-}
-
-.js .aim-hero .aim-tag {
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 0.4s var(--ease-out) 0.2s;
-}
-
-.js .aim-hero .aim-mega--solid {
-  opacity: 0;
-  transform: translateY(30px);
-  transition:
-    opacity 0.7s var(--ease-out) 0.3s,
-    transform 0.7s var(--ease-out) 0.3s;
-}
-
-.js .aim-hero .aim-mega--outline {
-  color: transparent;
-  transition: color 0.9s var(--ease-out) 0.6s;
-}
-
-.js .aim-hero .aim-lead,
-.js .aim-hero .aim-hero__actions > * {
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 0.6s var(--ease-out),
-    transform 0.6s var(--ease-out);
-  transition-delay: calc(1.2s + var(--i, 0) * 80ms);
-}
-
-.js .aim-hero .aim-rule {
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 0.8s var(--ease-out) 1.5s;
-}
-
-.js .aim-hero .aim-hero__sig {
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 0.8s var(--ease-out) 1.7s;
-}
-
-.js .aim-hero .aim-hero__scroll {
-  opacity: 0;
-  transition: opacity 0.6s ease-out 2s;
-}
-
-.js
-  .aim-hero.is-loaded
-  :is(
-    .aim-field,
-    .aim-lead,
-    .aim-hero__actions > *,
-    .aim-mega--solid,
-    .aim-hero__scroll
-  ) {
-  opacity: 1;
-  transform: none;
-}
-
-.js .aim-hero.is-loaded :is(.aim-tag, .aim-rule, .aim-hero__sig) {
-  clip-path: inset(0);
-}
-
-.js .aim-hero.is-loaded .aim-mega--outline {
-  color: #ffffff;
-}
-
-/* after the entrance, hovering the words swaps outlined ↔ solid (400 ms) */
-.js .aim-hero.is-loaded .aim-hero__words .aim-mega {
-  transition: color 0.4s ease;
-}
-
-.js .aim-hero.is-loaded .aim-hero__words:hover .aim-mega--outline {
-  color: transparent;
-}
-
-.js .aim-hero.is-loaded .aim-hero__words:hover .aim-mega--solid {
-  color: transparent;
-  -webkit-text-stroke: var(--aim-stroke) #ffffff;
-}
-
-/* --------------------------------------------
-   8. Keyframes — the theme's only CSS animation (its other motion is
-   transitions): the hero's scroll-hint arrow bobs. The layer's reduced-motion
-   switch shortens it and §9 removes it.
-   -------------------------------------------- */
-.js .aim-hero.is-loaded .aim-hero__scroll span {
-  display: inline-block;
-  animation: aimBob 1.6s var(--ease-in-out) infinite;
-}
-
-@keyframes aimBob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(4px);
-  }
-}
-
-/* --------------------------------------------
-   9. Reduced motion — the layer's kill-switch covers CSS durations; it does
+   7. Reduced motion — the layer's kill-switch covers CSS durations; it does
    not cover elements parked at opacity 0 by a transition, nor JS motion
-   (the canvas and the reveal composable gate themselves).
+   (the reveal composable gates itself; the hero has its own block).
    -------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .js .aim-reveal,
   .js .aim-reveal .aim-tag,
   .js .aim-reveal .aim-mega--outline,
-  .js .aim-reveal .aim-rule,
-  .js .aim-sec.aim-reveal::before {
+  .js .aim-reveal .aim-rule {
     opacity: 1;
     transform: none;
     clip-path: none;
@@ -1409,47 +1233,8 @@ html:lang(zh-CN) .aim-mono {
     color: var(--color-primary) !important;
   }
 
-  .js
-    .aim-hero
-    :is(
-      .aim-field,
-      .aim-lead,
-      .aim-hero__actions > *,
-      .aim-mega--solid,
-      .aim-tag,
-      .aim-rule,
-      .aim-hero__scroll
-    ) {
-    opacity: 1;
-    transform: none;
-    clip-path: none;
-    transition: none;
-  }
-
-  .js .aim-hero .aim-hero__sig {
-    clip-path: none;
-    transition: none;
-  }
-
-  .js .aim-hero .aim-mega--outline {
-    color: #ffffff;
-    transition: none;
-  }
-
-  .js .aim-hero.is-loaded .aim-hero__words:hover .aim-mega--outline {
-    color: transparent;
-  }
-
-  .js .aim-hero.is-loaded .aim-hero__words:hover .aim-mega--solid {
-    color: transparent;
-  }
-
   .aim-rule,
   .aim-photo .prog-img {
     transition: none;
-  }
-
-  .js .aim-hero.is-loaded .aim-hero__scroll span {
-    animation: none;
   }
 }
