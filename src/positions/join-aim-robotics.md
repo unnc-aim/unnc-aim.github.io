@@ -15,7 +15,7 @@ requirements:
 New members join through the rookie programme, and the programme is public: one curriculum repository per academic year, [aim-2627-rookie-courses](https://github.com/unnc-aim/aim-2627-rookie-courses) for 2026–27, indexed by the [aim-rookie-courses](https://github.com/unnc-aim/aim-rookie-courses) hub.
 
 1. **Shared core (autumn semester).** Everyone takes the same four courses in order: `01-Python`, `02-Linux`, `03-Cpp` and `04-ROS2`. The programme starts from Python.
-2. **Group tracks.** The team has two directions — Computing and Mechanic — split into four groups: Control, Navigation and Algorithm under Computing, plus Mechanic. Group courses are numbered from `05`.
+2. **Group tracks.** The team has two directions (Computing and Mechanic), split into four groups: Control, Navigation and Algorithm under Computing, plus Mechanic. Group courses are numbered from `05`.
 3. **Courseworks.** Graded by GitHub Actions from public template repositories.
 4. **Final assessment.** Over the winter break each group sets its own final assessment; pass it and you are in.
 
